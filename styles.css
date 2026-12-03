@@ -974,6 +974,7 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 /* Articles : paire de photos */
 .article-body .ab-pair { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
 .article-body .ab-pair figcaption { grid-column: 1 / -1; margin-top: 0; }
+.article-body .ab-pair-even { grid-template-columns: 1fr 1fr; }
 @media (max-width: 560px) { .article-body .ab-pair { grid-template-columns: 1fr; } }
 
 /* Projets : lien vers le fichier Figma */
