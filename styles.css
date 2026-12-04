@@ -1018,3 +1018,37 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .ft-lang a[aria-current] { background: var(--paper-2); color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .ft-lang a:not([aria-current]):hover { color: var(--ink); } }
 .ft-lang a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== Accueil : « Figma » sélectionné comme un calque, avec curseurs multijoueurs ===== */
+.home .hero-title .line:first-child { overflow-x: visible; overflow-y: clip; }
+.sel { position: relative; display: inline-block; --h: clamp(7px, .11em, 11px); }
+.sel::before { content: ""; position: absolute; inset: .1em -.1em .04em; border: 2px solid var(--accent); pointer-events: none; }
+.sel i { position: absolute; width: var(--h); height: var(--h); box-sizing: border-box; background: var(--paper); border: 2px solid var(--accent); }
+.sel i:nth-of-type(1) { left: calc(-.1em - var(--h) / 2); top: calc(.1em - var(--h) / 2); }
+.sel i:nth-of-type(2) { right: calc(-.1em - var(--h) / 2); top: calc(.1em - var(--h) / 2); }
+.sel i:nth-of-type(3) { left: calc(-.1em - var(--h) / 2); bottom: calc(.04em - var(--h) / 2); }
+.sel i:nth-of-type(4) { right: calc(-.1em - var(--h) / 2); bottom: calc(.04em - var(--h) / 2); }
+.mp-cursor { position: absolute; left: 100%; top: 2%; margin-left: 1.8em; font: 600 clamp(11px, .17em, 15px)/1 var(--body); letter-spacing: 0; text-align: left; }
+.mp-cursor svg, .you-cursor svg { display: block; width: 1.8em; height: 1.8em; }
+.mp-cursor path, .you-cursor path { stroke-width: 1.6; stroke-linejoin: round; }
+.mp-cursor path { fill: var(--accent); stroke: var(--paper); }
+.mp-cursor b, .you-cursor b { position: absolute; left: 1.3em; top: 1.45em; padding: .35em .7em; border-radius: 4px 999px 999px 999px; white-space: nowrap; font-weight: 600; }
+.mp-cursor b { background: var(--block); color: #fff; }
+.mp-cursor b::before { content: attr(data-name); }
+.js .sel::before, .js .sel i, .js .mp-cursor { opacity: 0; }
+.js .mp-cursor { transform: translate(.8em, .6em); }
+.js.ready .sel::before, .js.ready .sel i { opacity: 1; transition: opacity 240ms ease 700ms; }
+.js.ready .mp-cursor { opacity: 1; transform: none; transition: opacity 240ms ease 850ms, transform 600ms var(--ease-out) 850ms; }
+@media (prefers-reduced-motion: reduce) { .js .sel::before, .js .sel i, .js .mp-cursor { opacity: 1; transform: none; transition: none !important; } }
+@media (max-width: 480px) { .mp-cursor b { display: none; } }
+
+/* Le curseur du visiteur : remplace la flèche de la souris sur tout le site (ordinateur seulement) */
+.you-cursor { position: fixed; left: 0; top: 0; z-index: 9999; margin: -2.4px 0 0 -3.9px; pointer-events: none; opacity: 0; transition: opacity 150ms ease; font: 600 13px/1 var(--body); }
+.you-cursor.on { opacity: 1; }
+.you-cursor.link svg { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .you-cursor { transition: none; } }
+.you-cursor path { fill: var(--ink); stroke: var(--paper); }
+.you-cursor b { background: var(--ink); color: var(--paper); }
+.has-you, .has-you * { cursor: none; }
+/* Sur ce qui se clique, la main habituelle revient (l'étiquette « Vous » reste à côté) */
+.has-you :is(a, button, label, summary, [role=button]), .has-you :is(a, button, label, summary, [role=button]) * { cursor: pointer; }

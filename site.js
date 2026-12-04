@@ -72,3 +72,26 @@
   };
   if (mq.addEventListener) mq.addEventListener("change", follow);
 })();
+
+// Sur ordinateur, la flèche de la souris devient un curseur « Vous », comme dans un fichier Figma partagé.
+(function () {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var root = document.documentElement;
+  var c = document.createElement("div");
+  c.className = "you-cursor";
+  c.setAttribute("aria-hidden", "true");
+  c.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 2.5 20 10l-7 2.2L9.8 19z"/></svg><b>' + (root.lang === "en" ? "You" : "Vous") + "</b>";
+  document.body.appendChild(c);
+  var x = 0, y = 0, raf = 0;
+  var place = function () { raf = 0; c.style.transform = "translate(" + x + "px," + y + "px)"; };
+  var show = function (on) { c.classList.toggle("on", on); root.classList.toggle("has-you", on); };
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") { show(false); return; }
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(place);
+    c.classList.toggle("link", !!(e.target.closest && e.target.closest("a, button, label, summary, [role=button]")));
+    show(true);
+  });
+  root.addEventListener("mouseleave", function () { show(false); });
+  window.addEventListener("blur", function () { show(false); });
+})();
