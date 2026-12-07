@@ -1040,7 +1040,7 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .js.ready .sel::before, .js.ready .sel i { opacity: 1; transition: opacity 240ms ease 700ms; }
 .js.ready .mp-cursor { opacity: 1; transform: none; transition: opacity 240ms ease 850ms, transform 600ms var(--ease-out) 850ms; }
 @media (prefers-reduced-motion: reduce) { .js .sel::before, .js .sel i, .js .mp-cursor { opacity: 1; transform: none; transition: none !important; } }
-@media (max-width: 480px) { .mp-cursor b { display: none; } }
+@media (max-width: 480px) { .mp-cursor b { display: none; } .mp-cursor { margin-left: .7em; } }
 
 /* Le curseur du visiteur : remplace la flèche de la souris sur tout le site (ordinateur seulement) */
 .you-cursor { position: fixed; left: 0; top: 0; z-index: 9999; margin: -2.4px 0 0 -3.9px; pointer-events: none; opacity: 0; transition: opacity 150ms ease; font: 600 13px/1 var(--body); }
@@ -1070,11 +1070,28 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dv-download { box-shadow: inset 0 0 0 1px rgba(190,230,232,.18); } }
 
 /* Accueil : carrousel « Mes projets à la une » (4 projets au plus) */
-.car-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: -12px; padding: 12px; scroll-padding-inline: 12px; }
+.car-track { --cw: min(calc(var(--max) - 2 * var(--gutter)), 82vw); display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: -12px calc(50% - 50vw); padding: 12px 0; }
 .car-track::-webkit-scrollbar { display: none; }
-.car-track > .case-card { flex: 0 0 calc(100% - clamp(28px, 6vw, 72px)); scroll-snap-align: start; }
+.car-track::before, .car-track::after { content: ""; flex: 0 0 calc((100% - var(--cw)) / 2 - 14px); }
+.car-track > .case-card { flex: 0 0 var(--cw); scroll-snap-align: center; transition: transform 400ms var(--ease-out), opacity 400ms var(--ease-out), box-shadow 240ms ease; }
+.car-track.ready > .case-card:not(.is-active) { transform: scale(.94); opacity: .5; }
 .car-track > .case-card + .case-card { margin-top: 0; }
-.car-track > .case-card:only-child { flex-basis: 100%; }
+@media (max-width: 860px) {
+  .car-track { --cw: 82vw; gap: 10px; }
+  .car-track::before, .car-track::after { flex-basis: calc((100% - var(--cw)) / 2 - 10px); }
+  /* Mobile : même carte pour tous, image en haut à hauteur fixe, bouton calé en bas */
+  .home .car-track > .case-card { display: flex; flex-direction: column; gap: 0; }
+  .home .car-track .case-media, .home .car-track .case-media.dv-card-media { order: -1; flex: none; height: clamp(190px, 52vw, 300px); aspect-ratio: auto; min-height: 0; padding: 16px; display: flex; align-items: center; justify-content: center; }
+  .home .car-track .case-media img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+  .home .car-track .dv-card-media .dv-shot { width: auto; height: 100%; max-height: none; border-radius: 16px; box-shadow: 0 0 0 4px #061014; }
+  .home .car-track .dv-card-media .dv-shot img { border-radius: 0; object-fit: cover; }
+  .home .car-track .case-top { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px 10px 10px; }
+  .home .car-track .case-card h3 { font-size: clamp(1.25rem, 5.6vw, 1.625rem); }
+  .home .car-track .case-facts { display: none; }
+  .home .car-track .case-meta { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .car-track > .case-card { transition: none; } }
+.case-wip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--c-sky); color: var(--c-sky-ink); font-weight: 600; white-space: nowrap; }
 .car-nav { display: flex; gap: 8px; align-self: center; }
 .car-nav[hidden] { display: none; }
 .car-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease; }
@@ -1084,3 +1101,5 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .car-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .car-btn:not(:disabled):hover { background: var(--block); border-color: var(--block); color: var(--block-ink, #fff); } }
 .car-btn:not(:disabled):active { transform: scale(.96); }
+.car-track .case-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.car-track .case-meta .case-logo { margin-right: 2px; }

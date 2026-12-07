@@ -96,28 +96,47 @@
   window.addEventListener("blur", function () { show(false); });
 })();
 
-/* Carrousel des projets à la une : flèches précédent / suivant */
+/* Carrousel des projets à la une : carte du centre mise en avant, défilement à la main */
 (function () {
   document.querySelectorAll(".car-track").forEach(function (track) {
     var nav = track.parentElement.querySelector(".car-nav");
-    if (!nav) return;
+    var cards = Array.prototype.slice.call(track.querySelectorAll(".case-card"));
+    if (!nav || !cards.length) return;
     var btns = nav.querySelectorAll(".car-btn");
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = 0, ticking = false;
+    function offsetFor(card) {
+      return card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2;
+    }
+    function nearest() {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = Infinity;
+      cards.forEach(function (c, i) {
+        var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+        if (d < dist) { dist = d; best = i; }
+      });
+      return best;
+    }
     function update() {
-      var max = track.scrollWidth - track.clientWidth;
-      nav.hidden = max < 4;
-      btns[0].disabled = track.scrollLeft < 4;
-      btns[1].disabled = track.scrollLeft > max - 4;
+      ticking = false;
+      current = nearest();
+      cards.forEach(function (c, i) { c.classList.toggle("is-active", i === current); });
+      nav.hidden = cards.length < 2;
+      btns[0].disabled = current === 0;
+      btns[1].disabled = current === cards.length - 1;
+    }
+    function go(i, smooth) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      track.scrollTo({ left: offsetFor(cards[i]), behavior: smooth && !reduce ? "smooth" : "auto" });
     }
     btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var card = track.querySelector(".case-card");
-        var step = card ? card.getBoundingClientRect().width + 14 : track.clientWidth;
-        track.scrollBy({ left: step * Number(b.dataset.dir), behavior: reduce ? "auto" : "smooth" });
-      });
+      b.addEventListener("click", function () { go(current + Number(b.dataset.dir), true); });
     });
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    track.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", function () { go(current, false); update(); });
+    go(Number(track.dataset.start) || 0, false);
     update();
+    requestAnimationFrame(function () { track.classList.add("ready"); });
   });
 })();
