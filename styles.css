@@ -782,6 +782,27 @@ html { overflow-x: clip; }
 .dv-download:active { transform: scale(.99); }
 @media (hover: hover) and (pointer: fine) { .dv-download:hover { transform: translateY(-2px); } }
 
+/* Refonte : écrans V2, déjà dans leur cadre de téléphone */
+.dv-phones { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 2.5vw, 32px); padding: 0 16px; }
+.dv-phone { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgba(6,16,20,.35)); }
+.dv-phones .dv-phone { width: clamp(96px, 24vw, 250px); }
+.dv-phones .dv-phone-main { width: clamp(112px, 28vw, 290px); }
+.dv-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 48px); align-items: end; margin: 24px 0 0; padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); border-radius: 28px; background: #EDF3F5; }
+.dv-ba figure, .dv-solo { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.dv-ba .dv-phone { max-width: 260px; }
+.dv-ba .dv-shot { width: 85%; max-width: 222px; margin-bottom: 3.5%; }
+.dv-solo { margin: 24px 0 0; padding: clamp(24px, 4vw, 44px); border-radius: 28px; background: #EDF3F5; }
+.dv-solo .dv-phone { max-width: 260px; }
+.dv-ba figcaption, .dv-solo figcaption { text-align: center; }
+.dv-nav { margin-top: 20px; }
+.dv-nav div { grid-template-columns: 5rem minmax(0, 1fr); }
+.case-page .dv-palette { margin-top: 20px; }
+.case-page .tech-tags.tags-glacial li, .case-page .prose .tech-tags li { background: #DDEFF1; color: #03505c !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dv-ba, :root:not([data-theme="light"]) .dv-solo { background: #102330; } :root:not([data-theme="light"]) .case-page .prose .tech-tags li { background: #12343d; color: #BEE6E8 !important; } }
+:root[data-theme="dark"] .dv-ba, :root[data-theme="dark"] .dv-solo { background: #102330; }
+:root[data-theme="dark"] .case-page .prose .tech-tags li { background: #12343d; color: #BEE6E8 !important; }
+@media (max-width: 520px) { .dv-ba { padding: 20px 14px; gap: 12px; } .dv-nav div { grid-template-columns: minmax(0, 1fr); } }
+
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dv-gallery { background: #102330; } }
 :root[data-theme="dark"] .dv-gallery { background: #102330; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dv-results .dv-outcome { color: #7fd3dc !important; } }
@@ -1103,3 +1124,42 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .car-btn:not(:disabled):active { transform: scale(.96); }
 .car-track .case-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .car-track .case-meta .case-logo { margin-right: 2px; }
+
+/* Carte DiveIn de l'accueil : écran V2 déjà encadré */
+.dv-card-media .dv-phone { width: auto; height: 100%; max-height: 420px; }
+@media (max-width: 860px) { .dv-card-media .dv-phone { width: 180px; height: auto; } }
+@media (max-width: 860px) { .home .car-track .dv-card-media .dv-phone { width: auto; height: 100%; max-height: none; } }
+:root[data-theme="dark"] .dv-palette span { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dv-palette span { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); } }
+
+/* Étude de cas DiveIn : le « Pourquoi » qui relie chaque décision à la recherche */
+.case-page .prose .dv-why { position: relative; margin: 20px 0; padding: 16px 20px 16px 22px; border-radius: 16px; background: #EDF3F5; color: var(--ink-2); font-size: .9375rem; }
+.case-page .prose .dv-why b { display: block; margin-bottom: 4px; font: 600 .9375rem/1.3 var(--display); color: #026F81; }
+:root[data-theme="dark"] .case-page .prose .dv-why { background: #102330; }
+:root[data-theme="dark"] .case-page .prose .dv-why b { color: #7fd3dc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .case-page .prose .dv-why { background: #102330; } :root:not([data-theme="light"]) .case-page .prose .dv-why b { color: #7fd3dc; } }
+.dv-personas b { font-family: var(--display); font-size: 1.0625rem; }
+
+/* Étude de cas DiveIn : tableau V1 / refonte et landing page */
+.dv-compare { width: 100%; border-collapse: separate; border-spacing: 0; margin: 8px 0 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); font-size: .9375rem; }
+.dv-compare th, .dv-compare td { padding: 14px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.dv-compare thead th { border-top: 0; font: 600 .9375rem/1.2 var(--display); color: var(--ink); }
+.dv-compare thead th:last-child { color: #026F81; }
+.dv-compare tbody th { font-weight: 600; color: var(--ink); width: 30%; }
+.dv-compare td { color: var(--ink-3); }
+.dv-compare td:last-child { color: var(--ink); font-weight: 500; background: #EDF3F5; }
+:root[data-theme="dark"] .dv-compare td:last-child { background: #102330; }
+:root[data-theme="dark"] .dv-compare thead th:last-child { color: #7fd3dc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dv-compare td:last-child { background: #102330; } :root:not([data-theme="light"]) .dv-compare thead th:last-child { color: #7fd3dc; } }
+@media (max-width: 560px) { .dv-compare th, .dv-compare td { padding: 12px; } .dv-compare tbody th { width: auto; } }
+.dv-landing { margin: 24px 0 0; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 44px) clamp(20px, 3vw, 32px); border-radius: 28px; background: #061014 url("img/divein/topo.jpg") center / cover; }
+.dv-devices { position: relative; padding: 0 0 6% 0; }
+/* Ordinateur portable : écran avec bordure noire, puis le socle */
+.dv-laptop { width: 86%; }
+.dv-laptop-screen { margin: 0 6%; padding: 2.2% 2.2% 2.6%; border-radius: clamp(10px, 1.6vw, 18px) clamp(10px, 1.6vw, 18px) 0 0; background: #0b0d10; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 60px -30px rgba(0,0,0,.8); }
+.dv-laptop-screen img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.dv-laptop-base { position: relative; height: clamp(8px, 1.4vw, 16px); border-radius: 0 0 clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px); background: linear-gradient(#d9dde2, #9aa1a9); box-shadow: 0 12px 24px -10px rgba(0,0,0,.7); }
+.dv-laptop-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 45%; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #8b929a; }
+/* Téléphone : le même cadre titane que les écrans V2 */
+.dv-landing-phone { position: absolute; right: 0; bottom: 0; width: 25%; height: auto; filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
+.dv-landing figcaption { margin: 18px 0 0; color: #BEE6E8; text-align: left; font-size: .875rem; line-height: 1.45; }

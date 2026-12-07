@@ -2,12 +2,337 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
 <title>DiveIn | DAB</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://darylavilabonnet.fr/article-divein">
-<meta http-equiv="refresh" content="0; url=article-divein">
+<meta name="description" content="Étude de cas : la refonte de DiveIn, mon app de carnet de plongée. De l'audit de la V1 à un prototype interactif, avec le carnet remis au centre.">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryl Avila Bonnet">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="DiveIn | DAB">
+<meta property="og:description" content="Étude de cas : la refonte de DiveIn, mon app de carnet de plongée. De l'audit de la V1 à un prototype interactif, avec le carnet remis au centre.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://darylavilabonnet.fr/divein">
+<meta property="og:image" content="https://darylavilabonnet.fr/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://darylavilabonnet.fr/divein">
+<link rel="alternate" hreflang="fr" href="https://darylavilabonnet.fr/divein">
+<link rel="alternate" hreflang="en" href="https://darylavilabonnet.fr/en/divein">
+<link rel="alternate" hreflang="x-default" href="https://darylavilabonnet.fr/divein">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="styles.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+
 </head>
-<body>
-<p>DiveIn est devenu un article&nbsp;: <a href="article-divein">lire l'article</a>.</p>
+<body id="top" class="case-page">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="pill-nav-wrap">
+  <nav class="pill-nav" aria-label="Principale">
+    <a class="pn-brand" href="./" aria-label="Accueil">DA</a>
+    <div class="pn-links">
+      <a href="about"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/></svg>À propos</a>
+      <a href="blog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5h-8.5z"/><path d="M6 8h4M6 10.5h4"/></svg>Blog</a>
+    </div>
+    <a class="pn-mail" href="#contact" aria-label="Me contacter"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg></a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <main id="contenu">
+    <div class="cs-hero">
+      <a class="back" href="./#projets">← Tous les projets</a>
+      <h1 class="hero-title divein-title"><span class="line"><span>DiveIn&nbsp;:</span></span> <span class="line"><span>remettre le carnet au cœur de l'app.</span></span></h1>
+      <p class="sub">Une app pour noter ses plongées en moins d'une minute, même sans réseau, et en garder un vrai souvenir. Après mon projet de Master, j'ai audité ma propre V1 comme celle d'un client, puis je l'ai repensée à partir de ses utilisateurs.</p>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Projet personnel, refonte</dd></div>
+        <div><dt>Date</dt><dd>Décembre 2026 · <span class="case-wip">En cours</span></dd></div>
+        <div><dt>Rôle</dt><dd>Audit, architecture, UI, design system et prototype</dd></div>
+        <div><dt>Outils</dt><dd>Figma, prototype en code avec Claude Code</dd></div>
+        <div><dt>Point de départ</dt><dd><a href="article-divein">La V1, mon projet de Master</a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="cs-cover cover-deep dv-cover">
+      <div class="dv-phones clip-reveal">
+        <img class="dv-phone" src="img/divein/v2/noter.png" alt="Noter une plongée : lieu détecté par GPS, profondeur 30 m, durée 45 min" width="644" height="1300">
+        <img class="dv-phone dv-phone-main" src="img/divein/v2/carnet.png" alt="Le Carnet : le DiveIn Book 2026 et les plongées récentes en grandes photos" width="644" height="1300">
+        <img class="dv-phone" src="img/divein/v2/book.png" alt="Le DiveIn Book : deux pages de plongée côte à côte et le choix de la couverture" width="644" height="1300">
+      </div>
+    </figure>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Le point de départ</h2></div>
+        <div class="prose">
+          <p>DiveIn est né de mon projet de fin de Master, terminé en septembre 2025. Deux ans de travail en solo, de la recherche aux tests. Les tests étaient bons&nbsp;: mon père, qui tient un carnet papier depuis 1997, a noté sa plongée en moins de 2&nbsp;minutes.</p>
+          <p>Un an plus tard, je l'ai rouvert avec mon regard de Product Designer. Et j'ai traité ma propre V1 comme le produit d'un client&nbsp;: sans indulgence, en partant des utilisateurs.</p>
+          <ol class="steps">
+            <li><b>Auditer</b><span>la V1, écran par écran</span></li>
+            <li><b>Prioriser</b><span>et poser des règles</span></li>
+            <li><b>Structurer</b><span>la navigation et les parcours</span></li>
+            <li><b>Prototyper</b><span>en code, pour juger le rythme</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Ce que la refonte change</h2></div>
+        <div class="prose">
+          <p>En un coup d'œil, avant d'entrer dans le détail&nbsp;:</p>
+          <table class="dv-compare">
+            <thead><tr><th scope="col"><span class="sr-only">Sujet</span></th><th scope="col">V1</th><th scope="col">Refonte</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">L'écran d'accueil</th><td>Une carte générique, sans spot</td><td>Le Carnet&nbsp;: ses plongées et le Book</td></tr>
+              <tr><th scope="row">Noter une plongée</th><td>15 champs sur 3 écrans</td><td>6 champs sur 1 écran</td></tr>
+              <tr><th scope="row">Le compte</th><td>Exigé avant de noter</td><td>Proposé après la première plongée</td></tr>
+              <tr><th scope="row">L'inscription</th><td>Email, puis code SMS</td><td>Apple, Google ou email, sans mot de passe</td></tr>
+              <tr><th scope="row">Le hors ligne</th><td>Invisible</td><td>Synchro toujours visible</td></tr>
+              <tr><th scope="row">Le DiveIn Book</th><td>Absent des écrans</td><td>Visible dès l'accueil</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Deux plongeurs, deux attentes</h2></div>
+        <div class="prose">
+          <p>La recherche de la V1 reste la base&nbsp;: 15 entretiens, 8 débutants et 7 confirmés, et 52 réponses à un questionnaire. Quatre enseignements en sont sortis&nbsp;: les apps existantes sont trop complexes, le papier est fragile, le hors ligne est obligatoire, et les plongeurs veulent partager des émotions plus que des chiffres.</p>
+          <div class="dv-bench dv-personas">
+            <div><b>Alice, 26 ans</b><span>Débutante. «&nbsp;Si c'est plus compliqué qu'un selfie, j'abandonne.&nbsp;» Elle veut noter vite et garder un souvenir.</span></div>
+            <div><b>Alain, 59 ans</b><span>Confirmé, un carnet papier depuis 1997. Il veut tout consigner et comparer ses statistiques.</span></div>
+          </div>
+          <p>Toute la refonte tient dans cette tension&nbsp;: <strong>rester simple pour Alice sans rien retirer à Alain</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Auditer ma propre V1</h2></div>
+        <div class="prose">
+          <p>J'ai repris les 31 écrans Figma, un par un, en les confrontant au dossier du projet&nbsp;: chaque promesse faite aux utilisateurs avait-elle un écran&nbsp;? Le constat tient en une phrase&nbsp;:</p>
+          <p class="quote">La V1 était propre, mais ce qui rendait DiveIn différent sur le papier n'apparaissait presque pas dans les écrans.</p>
+          <div class="dv-bench">
+            <div><b>Le DiveIn Book</b><span>Présenté comme la vraie différence face aux autres apps, il n'apparaissait sur aucun écran.</span></div>
+            <div><b>Le journal</b><span>Le cœur de l'app n'avait pas d'onglet&nbsp;: les plongées étaient rangées dans le Profil, sous les certifications.</span></div>
+            <div><b>Le hors ligne</b><span>Aucun signe visible. Pire&nbsp;: créer une plongée sans compte renvoyait vers un écran de connexion.</span></div>
+            <div><b>La carte des spots</b><span>Un fond de carte générique, sans aucun spot de plongée ni filtre.</span></div>
+            <div><b>Noter une plongée</b><span>15 champs sur près de 3 écrans à faire défiler, dont trois températures et le lestage, même pour une débutante comme Alice.</span></div>
+          </div>
+          <p>Le détail le plus parlant&nbsp;: le test de mon père portait sur «&nbsp;Visualiser le récap&nbsp;» de sa plongée, mais cet écran n'existait pas dans les maquettes. <strong>Des tests concluants ne prouvent pas que la promesse est dans l'interface.</strong></p>
+          <p>Ce que je gardais&nbsp;: le logo, la palette et ses noms, le ton chaleureux, les grandes cibles tactiles, les choix en un geste et le ressenti de chaque plongée.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Cinq règles avant le premier écran</h2></div>
+        <div class="prose">
+          <p>L'audit a donné huit priorités. Avant de dessiner, je les ai transformées en règles, pour pouvoir trancher chaque décision ensuite&nbsp;:</p>
+          <ul>
+            <li><strong>Le carnet est la maison</strong>&nbsp;: l'app s'ouvre sur ses plongées, pas sur une carte.</li>
+            <li><strong>On note avant de s'inscrire</strong>&nbsp;: la première plongée se fait sans compte. Le compte sert à sauvegarder, pas à entrer.</li>
+            <li><strong>Moins d'une minute</strong> pour noter l'essentiel d'une plongée.</li>
+            <li><strong>Hors ligne par défaut</strong>, avec l'état de synchro toujours visible.</li>
+            <li><strong>Chaque plongée remplit le Book</strong>&nbsp;: le souvenir imprimé se voit tout au long de l'usage, pas seulement à la fin.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Une navigation qui suit les priorités</h2></div>
+        <div class="prose">
+          <p>La V1 donnait un onglet au Guide, hors du MVP, et aucun au journal, qui en était le cœur. La nouvelle navigation remet l'ordre des priorités dans la barre d'onglets.</p>
+          <div class="dv-bench dv-nav">
+            <div><b>Avant</b><span>Explorer · Guide · Communauté · Profil</span></div>
+            <div><b>Après</b><span>Carnet · Explorer · ＋ · Communauté · Moi</span></div>
+          </div>
+          <p>Le Guide disparaît comme onglet&nbsp;: les espèces rejoignent les fiches spot, et les rappels de sécurité la checklist avant la plongée. Puis j'ai écrit les trois parcours qui devaient marcher parfaitement&nbsp;:</p>
+          <ol class="journeys">
+            <li><span><strong>La première ouverture</strong>&nbsp;: on note sa dernière plongée sans compte, on voit la page du Book qu'elle remplit, et le compte n'est proposé qu'ensuite, pour la sauvegarder.</span></li>
+            <li><span><strong>Sur le bateau, sans réseau</strong>&nbsp;: la date et le dernier spot sont préremplis, la plongée attend la synchro, et la météo se complète au retour du réseau.</span></li>
+            <li><span><strong>Du spot à la plongée</strong>&nbsp;: depuis la fiche d'un spot, «&nbsp;J'ai plongé ici&nbsp;» ouvre la saisie avec le lieu déjà rempli.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Noter en moins d'une minute</h2></div>
+        <div class="prose">
+          <p>C'est le parcours clé, et celui qui m'a demandé le plus de tri. L'essentiel tient maintenant sur un seul écran&nbsp;: le lieu, détecté par GPS, la date, l'heure, la profondeur, la durée et une photo.</p>
+          <p>Tout le reste passe dans un bloc «&nbsp;Plus de détails&nbsp;», replié et facultatif. La météo et la température de l'eau s'y remplissent seules. La deuxième étape garde ce qui marchait dans la V1, le ressenti et le récit, et ajoute les espèces vues et un binôme lié à ses amis.</p>
+          <p class="dv-why"><b>Pourquoi</b>Alice abandonne si c'est plus long qu'un selfie, Alain veut tout noter. Replier les détails sert les deux&nbsp;: rien n'est supprimé, mais rien n'est imposé.</p>
+          <div class="dv-ba">
+            <figure><span class="dv-shot"><img src="img/divein/v1s/add-dive-logs-7.jpg" alt="V1 : la création d'une plongée, un long formulaire à faire défiler" width="360" height="780" loading="lazy" decoding="async"></span><figcaption>Avant · 15 champs sur 3 écrans</figcaption></figure>
+            <figure><img class="dv-phone" src="img/divein/v2/noter.png" alt="Après : l'essentiel d'une plongée sur un seul écran" width="644" height="1300" loading="lazy" decoding="async"><figcaption>Après · l'essentiel sur un écran</figcaption></figure>
+          </div>
+          <dl class="fab-stats">
+            <div><dt>Champs à l'étape 1</dt><dd>15 → 6</dd></div>
+            <div><dt>Écrans à faire défiler</dt><dd>3 → 1</dd></div>
+            <div><dt>Compte pour noter</dt><dd>Plus exigé</dd></div>
+            <div><dt>Objectif</dt><dd>&lt; 1&nbsp;min</dd></div>
+          </dl>
+          <p>Et la saisie la plus rapide, c'est celle qu'on n'a pas à faire. Les plongeurs plongent avec une montre qui enregistre déjà la profondeur et la durée&nbsp;: on la connecte une fois, et chaque plongée arrive toute seule dans le Carnet. Il ne reste qu'à raconter ce qu'on a vu.</p>
+          <figure class="dv-solo"><img class="dv-phone" src="img/divein/v2/montre.png" alt="L'écran Ma montre : une Garmin Descent connectée, import automatique activé" width="644" height="1300" loading="lazy" decoding="async"><figcaption>Ma montre · l'import automatique des plongées</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Le carnet au centre</h2></div>
+        <div class="prose">
+          <p>Dans la V1, on arrivait sur une carte, et ses plongées se cachaient au fond du profil. Désormais, l'app s'ouvre sur le <strong>Carnet</strong>&nbsp;: ses plongées en grandes photos, l'état de la sauvegarde, et le DiveIn Book qui se remplit page après page.</p>
+          <p>Chaque plongée raconte d'abord une histoire, «&nbsp;Tortue verte à Pandan Island&nbsp;», puis donne ses chiffres. Les détails techniques restent là, repliés, pour Alain.</p>
+          <p class="dv-why"><b>Pourquoi</b>Les plongeurs veulent partager des émotions plus que des chiffres. Et c'est le souvenir qui fait revenir dans l'app entre deux saisons.</p>
+          <div class="dv-ba">
+            <figure><span class="dv-shot"><img src="img/divein/v1s/profil-1.jpg" alt="V1 : le profil, avec les certifications avant les plongées" width="360" height="780" loading="lazy" decoding="async"></span><figcaption>Avant · les plongées sous les certifications</figcaption></figure>
+            <figure><img class="dv-phone" src="img/divein/v2/carnet.png" alt="Après : le Carnet, avec le Book et les plongées récentes" width="644" height="1300" loading="lazy" decoding="async"><figcaption>Après · le Carnet, l'écran d'accueil</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Le Book, du souvenir au modèle économique</h2></div>
+        <div class="prose">
+          <p>Le DiveIn Book, ses plongées imprimées dans un vrai carnet comme ceux de mon père, était la grande promesse de la V1. Il est maintenant présent dès l'accueil, avec sa jauge de pages, et chaque plongée enregistrée montre la page qu'elle va remplir.</p>
+          <p>Il porte aussi le modèle économique&nbsp;: un carnet gratuit et illimité, sans publicité, et un Book à 29&nbsp;€ qu'on commande en fin de saison. Un abonnement annuel, DiveIn+, ajoute les stats avancées et l'import du carnet papier.</p>
+          <p class="dv-why"><b>Pourquoi</b>Un plongeur loisir fait environ 8 plongées par an, surtout l'été&nbsp;: un abonnement mensuel n'aurait pas de sens. Et pas de paywall à l'entrée&nbsp;: DiveIn+ n'est proposé qu'au moment où on en a besoin.</p>
+          <div class="dv-ba">
+            <figure><img class="dv-phone" src="img/divein/v2/book.png" alt="Le DiveIn Book : l'aperçu des pages et le choix de la couverture" width="644" height="1300" loading="lazy" decoding="async"><figcaption>Le Book · aperçu et couverture</figcaption></figure>
+            <figure><img class="dv-phone" src="img/divein/v2/fiche.png" alt="La fiche d'une plongée : Vivaneaux à Maaya Thila, avec profondeur, durée et température" width="644" height="1300" loading="lazy" decoding="async"><figcaption>La fiche plongée · le souvenir d'abord</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Une communauté sincère</h2></div>
+        <div class="prose">
+          <p>Dans la V1, la communauté était prévue pour plus tard. Je l'ai pourtant gardée dans le MVP, en la cadrant.</p>
+          <p class="dv-why"><b>Pourquoi</b>C'est elle qui fait connaître l'app&nbsp;: une plongée partagée par un binôme, c'est une invitation à installer DiveIn. Mais sans classement ni compteur d'abonnés mis en avant, pour rester fidèle à la promesse d'une communauté sincère.</p>
+          <p>Les cartes du fil ont été allégées&nbsp;: les chiffres passent en une ligne, et les photos, les espèces et le récit prennent la place.</p>
+          <figure class="dv-solo"><img class="dv-phone" src="img/divein/v2/com.png" alt="Communauté : la plongée de nuit d'un binôme sur Maaya Thila" width="644" height="1300" loading="lazy" decoding="async"><figcaption>Le fil · les plongées de ses binômes</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Un design system au service de l'usage</h2></div>
+        <div class="prose">
+          <p>J'ai d'abord exploré trois directions très marquées&nbsp;: un carnet papier, un univers sombre des profondeurs, une ambiance plus éditoriale. Aucune ne collait. DiveIn devait être une app grand public, centrée sur la photo, pas une app «&nbsp;de designer&nbsp;».</p>
+          <p>La direction retenue garde la palette de la V1, mieux utilisée, avec une règle simple&nbsp;: <strong>l'encre pour agir, le Glacial pour choisir</strong>. Un seul bouton principal par écran, et des contrastes francs, parce qu'on note souvent sa plongée en plein soleil, sur un bateau.</p>
+          <div class="dv-palette">
+            <div><span style="background:#051C23"></span><b>Icy Abyss</b><em>Texte et boutons principaux</em></div>
+            <div><span style="background:#026F81"></span><b>Glacial Glow</b><em>Petits éléments&nbsp;: chips, liens, onglet actif</em></div>
+            <div><span style="background:#BEE6E8"></span><b>Frozen Serenity</b><em>Accents doux</em></div>
+            <div><span style="background:#EDF3F5"></span><b>Glass</b><em>Blocs groupés, champs, tuiles</em></div>
+          </div>
+          <ul class="tech-tags">
+            <li>Police système</li>
+            <li>Rythme 4 · 8 · 12 · 16 · 24</li>
+            <li>Boutons à rôles nommés</li>
+            <li>Un seul bouton principal par écran</li>
+            <li>Tutoiement</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Une landing page pour la raconter</h2></div>
+        <div class="prose">
+          <p>Pour présenter la refonte, j'ai aussi conçu sa landing page. Elle suit le même ordre que l'app&nbsp;: noter en une minute, la montre qui fait le reste, le Book, puis les binômes. Le message tenu aux plongeurs est exactement celui de l'architecture.</p>
+          <p>La photo porte l'émotion, l'écran du Carnet montre le produit tout de suite, et un seul bouton principal invite à télécharger l'app.</p>
+          <figure class="dv-landing">
+            <div class="dv-devices">
+              <div class="dv-laptop">
+                <div class="dv-laptop-screen"><img src="img/divein/landing/landing-desktop.jpg" alt="La landing page DiveIn sur ordinateur : « Chaque plongée raconte une histoire. », un plongeur sous l'eau et l'écran du Carnet" width="1600" height="1000" loading="lazy" decoding="async"></div>
+                <div class="dv-laptop-base" aria-hidden="true"></div>
+              </div>
+              <img class="dv-landing-phone" src="img/divein/landing/landing-phone.png" alt="La même landing page sur mobile" width="644" height="1300" loading="lazy" decoding="async">
+            </div>
+            <figcaption>La landing page de la refonte, sur ordinateur et sur mobile</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Un prototype qui se manipule</h2></div>
+        <div class="prose">
+          <p>Plutôt que des maquettes reliées par des flèches, j'ai construit un prototype interactif en code, avec Claude Code. Il se parcourt selon deux scénarios&nbsp;: celui d'Alice, nouvelle plongeuse sans compte, et celui d'Alain, avec un carnet déjà bien rempli.</p>
+          <p>Ça m'a permis de juger ce qu'une maquette ne montre pas&nbsp;: le rythme d'un parcours, la fluidité d'une feuille qui monte du bas, un écran qui défile alors que tout tient dedans. J'ai vérifié les transitions image par image, parce qu'un petit saut pendant une animation suffit à casser la confiance.</p>
+          <p class="quote">Le but&nbsp;: pouvoir se projeter dans l'app, pas seulement la regarder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Ce qui reste ouvert</h2></div>
+        <div class="prose">
+          <p>La refonte est en cours, et deux questions ne sont pas tranchées&nbsp;:</p>
+          <ul>
+            <li><strong>Saisir la profondeur et la durée</strong>&nbsp;: un sélecteur rapide (10&nbsp;m · 12&nbsp;m · 15&nbsp;m) va dans le sens d'Alice, le clavier numérique dans celui d'Alain.</li>
+            <li><strong>Commander le Book</strong>&nbsp;: dans l'app ou sur un site, ce qui change tout le parcours de paiement.</li>
+          </ul>
+          <p>Deux idées venues des premiers tests attendent aussi leur tour&nbsp;: une checklist avant la plongée, et l'import des anciennes plongées en scannant son carnet papier.</p>
+          <p>Pour la démarche de départ, la recherche et les personas en détail, tout est dans l'article sur la V1 et dans le dossier complet.</p>
+          <p class="fab-links"><a class="btn btn-primary btn-sm" href="article-divein">Lire l'article sur la V1 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-sm" href="docs/dossier-divein.pdf" download>Le dossier complet (PDF)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="fabrik">
+      <span>Projet suivant</span>
+      <b>Fabrik →</b>
+    </a>
+
+    <section id="contact" class="contact" aria-labelledby="t-contact">
+      <p class="contact-avail"><span class="dot" aria-hidden="true"></span>Disponible pour un CDI · Île-de-France</p>
+      <h2 id="t-contact">Votre prochain Product Designer, c'est peut-être moi.</h2>
+      <p class="contact-sub">Je cherche une équipe où concevoir des produits utiles, du terrain jusqu'au code. Parlons-en.</p>
+      <div class="contact-actions">
+        <a class="btn btn-white" href="mailto:abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>M'écrire</a>
+        <button type="button" class="btn btn-ghost-white copy-mail" data-mail="abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span class="copy-label">Copier l'email</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft-c">
+    <p class="ft-c-lead">Me retrouver ailleurs</p>
+    <ul class="chips ft-chips">
+      <li><a class="chip c-sky" href="https://www.linkedin.com/in/darylavilabonnet/">LinkedIn ↗</a></li>
+      <li><a class="chip c-lilac" href="https://github.com/davision0102">GitHub ↗</a></li>
+      <li><a class="chip c-lemon" href="CV-Daryl-Avila-Bonnet-Product-Designer.pdf" download>Mon CV en PDF ↓</a></li>
+    </ul>
+    <div class="ft-b-row"><span>© 2026 Daryl Avila Bonnet</span><div class="ft-tools"><button type="button" class="ft-theme" aria-label="Passer en mode sombre"><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><span class="ft-theme-label">Mode sombre</span></button><nav class="ft-lang" aria-label="Langue / Language"><a href="divein" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/divein" hreflang="en" lang="en">EN</a></nav></div><a href="#top" aria-label="Conçu avec amour, retour en haut de page">Conçu avec amour ↑</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
 </body>
 </html>

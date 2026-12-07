@@ -2,12 +2,337 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
 <title>DiveIn | DAB</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://darylavilabonnet.fr/article-divein">
-<meta http-equiv="refresh" content="0; url=../article-divein">
+<meta name="description" content="Case study: the redesign of DiveIn, my dive log app. From an audit of V1 to an interactive prototype, with the logbook back at the centre.">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryl Avila Bonnet">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="DiveIn | DAB">
+<meta property="og:description" content="Case study: the redesign of DiveIn, my dive log app. From an audit of V1 to an interactive prototype, with the logbook back at the centre.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://darylavilabonnet.fr/en/divein">
+<meta property="og:image" content="https://darylavilabonnet.fr/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://darylavilabonnet.fr/en/divein">
+<link rel="alternate" hreflang="fr" href="https://darylavilabonnet.fr/divein">
+<link rel="alternate" hreflang="en" href="https://darylavilabonnet.fr/en/divein">
+<link rel="alternate" hreflang="x-default" href="https://darylavilabonnet.fr/divein">
+<link rel="preload" href="../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="../styles.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+
 </head>
-<body>
-<p>DiveIn is now an article (in French): <a href="../article-divein">read it</a>.</p>
+<body id="top" class="case-page">
+<a class="skip" href="#contenu">Skip to content</a>
+
+<header class="pill-nav-wrap">
+  <nav class="pill-nav" aria-label="Main">
+    <a class="pn-brand" href="./" aria-label="Home">DA</a>
+    <div class="pn-links">
+      <a href="about"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/></svg>About</a>
+      <a href="blog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5h-8.5z"/><path d="M6 8h4M6 10.5h4"/></svg>Blog</a>
+    </div>
+    <a class="pn-mail" href="#contact" aria-label="Contact me"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg></a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <main id="contenu">
+    <div class="cs-hero">
+      <a class="back" href="./#projets">← All projects</a>
+      <h1 class="hero-title divein-title"><span class="line"><span>DiveIn:</span></span> <span class="line"><span>putting the logbook back at the heart of the app.</span></span></h1>
+      <p class="sub">An app to log your dives in under a minute, even offline, and keep a real memory of them. After my Master's project, I audited my own V1 as if it were a client's, then redesigned it from its users up.</p>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Personal project, redesign</dd></div>
+        <div><dt>Date</dt><dd>December 2026 · <span class="case-wip">In progress</span></dd></div>
+        <div><dt>Role</dt><dd>Audit, architecture, UI, design system and prototype</dd></div>
+        <div><dt>Tools</dt><dd>Figma, coded prototype with Claude Code</dd></div>
+        <div><dt>Starting point</dt><dd><a href="../article-divein">V1, my Master's project (in French)</a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="cs-cover cover-deep dv-cover">
+      <div class="dv-phones clip-reveal">
+        <img class="dv-phone" src="../img/divein/v2/noter.png" alt="Logging a dive: location detected by GPS, depth 30 m, duration 45 min" width="644" height="1300">
+        <img class="dv-phone dv-phone-main" src="../img/divein/v2/carnet.png" alt="The Logbook: the DiveIn Book 2026 and recent dives in large photos" width="644" height="1300">
+        <img class="dv-phone" src="../img/divein/v2/book.png" alt="The DiveIn Book: two dive pages side by side and the choice of cover" width="644" height="1300">
+      </div>
+    </figure>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Where it started</h2></div>
+        <div class="prose">
+          <p>DiveIn started as my Master's final project, completed in September 2025. Two years of solo work, from research to testing. The tests went well: my father, who has kept a paper logbook since 1997, logged his dive in under 2 minutes.</p>
+          <p>A year later, I reopened it with my Product Designer's eye. And I treated my own V1 like a client's product: no leniency, starting from the users.</p>
+          <ol class="steps">
+            <li><b>Audit</b><span>V1, screen by screen</span></li>
+            <li><b>Prioritise</b><span>and set rules</span></li>
+            <li><b>Structure</b><span>navigation and flows</span></li>
+            <li><b>Prototype</b><span>in code, to judge the pace</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>What the redesign changes</h2></div>
+        <div class="prose">
+          <p>At a glance, before going into detail:</p>
+          <table class="dv-compare">
+            <thead><tr><th scope="col"><span class="sr-only">Topic</span></th><th scope="col">V1</th><th scope="col">Redesign</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Home screen</th><td>A generic map, with no spots</td><td>The Logbook: your dives and the Book</td></tr>
+              <tr><th scope="row">Logging a dive</th><td>15 fields on 3 screens</td><td>6 fields on 1 screen</td></tr>
+              <tr><th scope="row">Account</th><td>Required before logging</td><td>Offered after the first dive</td></tr>
+              <tr><th scope="row">Sign-up</th><td>Email, then SMS code</td><td>Apple, Google or email, no password</td></tr>
+              <tr><th scope="row">Offline mode</th><td>Invisible</td><td>Sync always visible</td></tr>
+              <tr><th scope="row">The DiveIn Book</th><td>Missing from the screens</td><td>Visible from the home screen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Two divers, two expectations</h2></div>
+        <div class="prose">
+          <p>V1's research is still the foundation: 15 interviews, 8 beginners and 7 experienced divers, and 52 survey responses. Four insights came out of it: existing apps are too complex, paper is fragile, offline is a must, and divers want to share emotions more than numbers.</p>
+          <div class="dv-bench dv-personas">
+            <div><b>Alice, 26</b><span>Beginner. “If it's more complicated than a selfie, I give up.” She wants to log quickly and keep a memory.</span></div>
+            <div><b>Alain, 59</b><span>Experienced, a paper logbook since 1997. He wants to record everything and compare his stats.</span></div>
+          </div>
+          <p>The whole redesign rests on this tension: <strong>staying simple for Alice without taking anything away from Alain</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Auditing my own V1</h2></div>
+        <div class="prose">
+          <p>I went back through the 31 Figma screens, one by one, against the project file: did every promise made to users have a screen? The finding fits in one sentence:</p>
+          <p class="quote">V1 was clean, but what made DiveIn different on paper barely showed up in the screens.</p>
+          <div class="dv-bench">
+            <div><b>The DiveIn Book</b><span>Presented as the real difference from other apps, it appeared on no screen at all.</span></div>
+            <div><b>The log</b><span>The heart of the app had no tab: dives were tucked away in the Profile, under certifications.</span></div>
+            <div><b>Offline mode</b><span>No visible sign of it. Worse: creating a dive without an account sent you to a sign-in screen.</span></div>
+            <div><b>The spot map</b><span>A generic base map, with no dive spots and no filters.</span></div>
+            <div><b>Logging a dive</b><span>15 fields across nearly 3 scrolling screens, including three temperatures and ballast weight, even for a beginner like Alice.</span></div>
+          </div>
+          <p>The most telling detail: my father's test was about “Viewing the recap” of his dive, but that screen didn't exist in the mockups. <strong>Conclusive tests don't prove the promise is in the interface.</strong></p>
+          <p>What I kept: the logo, the palette and its names, the warm tone, the large tap targets, the one-tap choices and the feeling of each dive.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Five rules before the first screen</h2></div>
+        <div class="prose">
+          <p>The audit produced eight priorities. Before drawing, I turned them into rules, so every later decision could be settled against them:</p>
+          <ul>
+            <li><strong>The logbook is home</strong>: the app opens on your dives, not on a map.</li>
+            <li><strong>Log first, sign up later</strong>: the first dive needs no account. The account is for saving, not for getting in.</li>
+            <li><strong>Under a minute</strong> to log the essentials of a dive.</li>
+            <li><strong>Offline by default</strong>, with the sync status always visible.</li>
+            <li><strong>Every dive fills the Book</strong>: the printed keepsake is visible throughout, not just at the end.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Navigation that follows the priorities</h2></div>
+        <div class="prose">
+          <p>V1 gave a tab to the Guide, which wasn't in the MVP, and none to the log, which was its heart. The new navigation puts the priorities back in order in the tab bar.</p>
+          <div class="dv-bench dv-nav">
+            <div><b>Before</b><span>Explore · Guide · Community · Profile</span></div>
+            <div><b>After</b><span>Logbook · Explore · ＋ · Community · Me</span></div>
+          </div>
+          <p>The Guide is no longer a tab: species move to the spot pages, and safety reminders to the pre-dive checklist. Then I wrote the three flows that had to work perfectly:</p>
+          <ol class="journeys">
+            <li><span><strong>First launch</strong>: you log your last dive with no account, see the Book page it fills, and only then are you offered an account, to save it.</span></li>
+            <li><span><strong>On the boat, offline</strong>: the date and the last spot are prefilled, the dive waits for sync, and the weather fills in when the network is back.</span></li>
+            <li><span><strong>From spot to dive</strong>: from a spot page, “I dived here” opens the log with the location already filled in.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Logging in under a minute</h2></div>
+        <div class="prose">
+          <p>It's the key flow, and the one that took the most sorting. The essentials now fit on a single screen: the location, detected by GPS, the date, the time, the depth, the duration and a photo.</p>
+          <p>Everything else goes into a collapsed, optional “More details” block. The weather and water temperature fill in on their own. The second step keeps what worked in V1, the feeling and the story, and adds the species seen and a buddy linked to your friends.</p>
+          <p class="dv-why"><b>Why</b>Alice gives up if it takes longer than a selfie, Alain wants to log everything. Collapsing the details serves both: nothing is removed, but nothing is forced.</p>
+          <div class="dv-ba">
+            <figure><span class="dv-shot"><img src="../img/divein/v1s/add-dive-logs-7.jpg" alt="V1: creating a dive, a long scrolling form" width="360" height="780" loading="lazy" decoding="async"></span><figcaption>Before · 15 fields on 3 screens</figcaption></figure>
+            <figure><img class="dv-phone" src="../img/divein/v2/noter.png" alt="After: the essentials of a dive on a single screen" width="644" height="1300" loading="lazy" decoding="async"><figcaption>After · the essentials on one screen</figcaption></figure>
+          </div>
+          <dl class="fab-stats">
+            <div><dt>Fields in step 1</dt><dd>15 → 6</dd></div>
+            <div><dt>Screens to scroll</dt><dd>3 → 1</dd></div>
+            <div><dt>Account to log a dive</dt><dd>No longer required</dd></div>
+            <div><dt>Goal</dt><dd>&lt; 1 min</dd></div>
+          </dl>
+          <p>And the fastest input is the one you don't have to make. Divers dive with a watch that already records depth and duration: you connect it once, and every dive lands in the Logbook on its own. All that's left is to tell what you saw.</p>
+          <figure class="dv-solo"><img class="dv-phone" src="../img/divein/v2/montre.png" alt="The My watch screen: a connected Garmin Descent, automatic import turned on" width="644" height="1300" loading="lazy" decoding="async"><figcaption>My watch · automatic dive import</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>The logbook at the centre</h2></div>
+        <div class="prose">
+          <p>In V1, you landed on a map, and your dives were hidden deep in the profile. Now the app opens on the <strong>Logbook</strong>: your dives in large photos, the backup status, and the DiveIn Book filling up page after page.</p>
+          <p>Each dive tells a story first, “Green turtle at Pandan Island”, then gives its numbers. The technical details are still there, collapsed, for Alain.</p>
+          <p class="dv-why"><b>Why</b>Divers want to share emotions more than numbers. And memories are what bring people back to the app between seasons.</p>
+          <div class="dv-ba">
+            <figure><span class="dv-shot"><img src="../img/divein/v1s/profil-1.jpg" alt="V1: the profile, with certifications above the dives" width="360" height="780" loading="lazy" decoding="async"></span><figcaption>Before · dives under the certifications</figcaption></figure>
+            <figure><img class="dv-phone" src="../img/divein/v2/carnet.png" alt="After: the Logbook, with the Book and recent dives" width="644" height="1300" loading="lazy" decoding="async"><figcaption>After · the Logbook, the home screen</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>The Book, from keepsake to business model</h2></div>
+        <div class="prose">
+          <p>The DiveIn Book, your dives printed in a real logbook like my father's, was V1's big promise. It now shows up right on the home screen, with its page gauge, and every saved dive shows the page it will fill.</p>
+          <p>It also carries the business model: a free, unlimited logbook with no ads, and a €29 Book you order at the end of the season. A yearly subscription, DiveIn+, adds advanced stats and paper logbook import.</p>
+          <p class="dv-why"><b>Why</b>A recreational diver does about 8 dives a year, mostly in summer: a monthly subscription would make no sense. And no paywall at the door: DiveIn+ is only offered when you need it.</p>
+          <div class="dv-ba">
+            <figure><img class="dv-phone" src="../img/divein/v2/book.png" alt="The DiveIn Book: page preview and choice of cover" width="644" height="1300" loading="lazy" decoding="async"><figcaption>The Book · preview and cover</figcaption></figure>
+            <figure><img class="dv-phone" src="../img/divein/v2/fiche.png" alt="A dive page: Snappers at Maaya Thila, with depth, duration and temperature" width="644" height="1300" loading="lazy" decoding="async"><figcaption>The dive page · memories first</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>An honest community</h2></div>
+        <div class="prose">
+          <p>In V1, the community was planned for later. I still kept it in the MVP, with clear limits.</p>
+          <p class="dv-why"><b>Why</b>It's what spreads the word: a dive shared by a buddy is an invitation to install DiveIn. But with no rankings and no follower counts in the spotlight, to stay true to the promise of an honest community.</p>
+          <p>Feed cards were slimmed down: numbers fit on one line, and photos, species and the story take the space.</p>
+          <figure class="dv-solo"><img class="dv-phone" src="../img/divein/v2/com.png" alt="Community: a buddy&#x27;s night dive at Maaya Thila" width="644" height="1300" loading="lazy" decoding="async"><figcaption>The feed · your buddies' dives</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>A design system that serves the use</h2></div>
+        <div class="prose">
+          <p>I first explored three strong directions: a paper logbook, a dark deep-sea world, a more editorial mood. None of them fit. DiveIn had to be a mainstream, photo-first app, not a “designer's” app.</p>
+          <p>The chosen direction keeps V1's palette, used better, with one simple rule: <strong>ink to act, Glacial to choose</strong>. One primary button per screen, and strong contrast, because you often log your dive in full sun, on a boat.</p>
+          <div class="dv-palette">
+            <div><span style="background:#051C23"></span><b>Icy Abyss</b><em>Text and primary buttons</em></div>
+            <div><span style="background:#026F81"></span><b>Glacial Glow</b><em>Small elements: chips, links, active tab</em></div>
+            <div><span style="background:#BEE6E8"></span><b>Frozen Serenity</b><em>Soft accents</em></div>
+            <div><span style="background:#EDF3F5"></span><b>Glass</b><em>Grouped blocks, fields, tiles</em></div>
+          </div>
+          <ul class="tech-tags">
+            <li>System font</li>
+            <li>4 · 8 · 12 · 16 · 24 spacing</li>
+            <li>Buttons with named roles</li>
+            <li>One primary button per screen</li>
+            <li>Informal tone</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>A landing page to tell the story</h2></div>
+        <div class="prose">
+          <p>To present the redesign, I also designed its landing page. It follows the same order as the app: logging in a minute, the watch doing the rest, the Book, then buddies. The message to divers is exactly the architecture's.</p>
+          <p>The photo carries the emotion, the Logbook screen shows the product right away, and a single primary button invites you to download the app.</p>
+          <figure class="dv-landing">
+            <div class="dv-devices">
+              <div class="dv-laptop">
+                <div class="dv-laptop-screen"><img src="../img/divein/landing/landing-desktop.jpg" alt="The DiveIn landing page on desktop: “Every dive tells a story.”, a diver underwater and the Logbook screen" width="1600" height="1000" loading="lazy" decoding="async"></div>
+                <div class="dv-laptop-base" aria-hidden="true"></div>
+              </div>
+              <img class="dv-landing-phone" src="../img/divein/landing/landing-phone.png" alt="The same landing page on mobile" width="644" height="1300" loading="lazy" decoding="async">
+            </div>
+            <figcaption>The redesign's landing page, on desktop and mobile</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>A prototype you can use</h2></div>
+        <div class="prose">
+          <p>Rather than mockups linked by arrows, I built an interactive prototype in code, with Claude Code. It runs through two scenarios: Alice's, a new diver with no account, and Alain's, with a logbook already well filled.</p>
+          <p>It let me judge what a mockup doesn't show: the pace of a flow, how smoothly a sheet slides up, a screen that scrolls when everything already fits. I checked the transitions frame by frame, because one small jump during an animation is enough to break trust.</p>
+          <p class="quote">The goal: to picture yourself using the app, not just look at it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>What is still open</h2></div>
+        <div class="prose">
+          <p>The redesign is in progress, and two questions are not settled:</p>
+          <ul>
+            <li><strong>Entering depth and duration</strong>: a quick picker (10 m · 12 m · 15 m) suits Alice, the number pad suits Alain.</li>
+            <li><strong>Ordering the Book</strong>: in the app or on a website, which changes the whole payment flow.</li>
+          </ul>
+          <p>Two ideas from the first tests are also waiting their turn: a pre-dive checklist, and importing past dives by scanning your paper logbook.</p>
+          <p>For the original process, the research and the personas in detail, everything is in the V1 article and the full file (both in French).</p>
+          <p class="fab-links"><a class="btn btn-primary btn-sm" href="../article-divein">About V1 (in French) <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-sm" href="../docs/dossier-divein.pdf" download>The full file (PDF, in French)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="fabrik">
+      <span>Next project</span>
+      <b>Fabrik →</b>
+    </a>
+
+    <section id="contact" class="contact" aria-labelledby="t-contact">
+      <p class="contact-avail"><span class="dot" aria-hidden="true"></span>Open to a permanent role · Paris area</p>
+      <h2 id="t-contact">Your next Product Designer might just be me.</h2>
+      <p class="contact-sub">I'm looking for a team where I can design useful products, from the field all the way to code. Let's talk.</p>
+      <div class="contact-actions">
+        <a class="btn btn-white" href="mailto:abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>Email me</a>
+        <button type="button" class="btn btn-ghost-white copy-mail" data-mail="abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span class="copy-label">Copy email</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft-c">
+    <p class="ft-c-lead">Find me elsewhere</p>
+    <ul class="chips ft-chips">
+      <li><a class="chip c-sky" href="https://www.linkedin.com/in/darylavilabonnet/">LinkedIn ↗</a></li>
+      <li><a class="chip c-lilac" href="https://github.com/davision0102">GitHub ↗</a></li>
+      <li><a class="chip c-lemon" href="../CV-Daryl-Avila-Bonnet-Product-Designer.pdf" download>My CV (PDF, in French) ↓</a></li>
+    </ul>
+    <div class="ft-b-row"><span>© 2026 Daryl Avila Bonnet</span><div class="ft-tools"><button type="button" class="ft-theme" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><span class="ft-theme-label">Dark mode</span></button><nav class="ft-lang" aria-label="Langue / Language"><a href="../divein" hreflang="fr" lang="fr">FR</a><a href="divein" hreflang="en" lang="en" aria-current="page">EN</a></nav></div><a href="#top" aria-label="Made with love, back to top">Made with love ↑</a></div>
+  </footer>
+</div>
+<script src="../site.js" defer></script>
 </body>
 </html>
