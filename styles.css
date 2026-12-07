@@ -1052,3 +1052,11 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .has-you, .has-you * { cursor: none; }
 /* Sur ce qui se clique, la main habituelle revient (l'étiquette « Vous » reste à côté) */
 .has-you :is(a, button, label, summary, [role=button]), .has-you :is(a, button, label, summary, [role=button]) * { cursor: pointer; }
+
+/* Accueil : la pastille terminal « ~ $ claude », comme sur la bannière LinkedIn */
+.c-term { --c: var(--ink); --ci: var(--paper); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 500; letter-spacing: 0; }
+.c-term .term-prompt { opacity: .6; }
+.chip:nth-child(8) { --r: 2deg; }
+.js.ready .chip:nth-child(8) { transition-delay: 580ms; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .c-term { --c: var(--paper-2); --ci: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } }
+:root[data-theme="dark"] .c-term { --c: var(--paper-2); --ci: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
