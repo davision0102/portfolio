@@ -1060,3 +1060,27 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .js.ready .chip:nth-child(8) { transition-delay: 580ms; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .c-term { --c: var(--paper-2); --ci: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } }
 :root[data-theme="dark"] .c-term { --c: var(--paper-2); --ci: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Article DiveIn : trois écrans sur le fond topographique de l'app */
+.article-body .ab-dv { display: flex; justify-content: center; padding: clamp(24px, 5vw, 44px) 12px; border-radius: 20px; background: #061014 url("img/divein/topo.jpg") center / cover; }
+.article-body .ab-dv .dv-shot { width: clamp(80px, 22vw, 170px); border-radius: clamp(12px, 2.6vw, 24px); box-shadow: 0 0 0 clamp(3px, .5vw, 5px) #061014, 0 24px 48px -24px rgba(0,0,0,.6); }
+.article-body .ab-dv .dv-shot img { border: 0; border-radius: 0; background: #fff; }
+.article-body .dv-download { margin: 1.4em 0 0; }
+:root[data-theme="dark"] .dv-download { box-shadow: inset 0 0 0 1px rgba(190,230,232,.18); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dv-download { box-shadow: inset 0 0 0 1px rgba(190,230,232,.18); } }
+
+/* Accueil : carrousel « Mes projets à la une » (4 projets au plus) */
+.car-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: -12px; padding: 12px; scroll-padding-inline: 12px; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track > .case-card { flex: 0 0 calc(100% - clamp(28px, 6vw, 72px)); scroll-snap-align: start; }
+.car-track > .case-card + .case-card { margin-top: 0; }
+.car-track > .case-card:only-child { flex-basis: 100%; }
+.car-nav { display: flex; gap: 8px; align-self: center; }
+.car-nav[hidden] { display: none; }
+.car-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease; }
+.car-btn svg { width: 16px; height: 16px; }
+.car-btn:disabled { opacity: .35; cursor: default; }
+.has-you .car-btn:disabled { cursor: none; }
+.car-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .car-btn:not(:disabled):hover { background: var(--block); border-color: var(--block); color: var(--block-ink, #fff); } }
+.car-btn:not(:disabled):active { transform: scale(.96); }

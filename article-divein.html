@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DiveIn : concevoir une app pour les plongeurs, de la recherche aux tests | DAB</title>
+<meta name="description" content="Mon projet de fin de Master, mené en solo : une app pour noter ses plongées en quelques secondes, même sans réseau. La version courte, avant la refonte.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daryl Avila Bonnet">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="DiveIn : concevoir une app pour les plongeurs, de la recherche aux tests | DAB">
+<meta property="og:description" content="Mon projet de fin de Master, mené en solo : une app pour noter ses plongées en quelques secondes, même sans réseau. La version courte, avant la refonte.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://darylavilabonnet.fr/article-divein">
+<meta property="og:image" content="https://darylavilabonnet.fr/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://darylavilabonnet.fr/article-divein">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="styles.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+
+</head>
+<body id="top" class="article-page">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="pill-nav-wrap">
+  <nav class="pill-nav" aria-label="Principale">
+    <a class="pn-brand" href="./" aria-label="Accueil">DA</a>
+    <div class="pn-links">
+      <a href="about"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/></svg>À propos</a>
+      <a href="blog" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5h-8.5z"/><path d="M6 8h4M6 10.5h4"/></svg>Blog</a>
+    </div>
+    <a class="pn-mail" href="#contact" aria-label="Me contacter"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg></a>
+  </nav>
+</header>
+<div class="wrap">
+
+  <main id="contenu">
+    <article class="article">
+      <a class="back" href="blog">← Tous les articles</a>
+      <header class="article-head">
+        <h1>DiveIn&nbsp;: concevoir une app pour les plongeurs, de la recherche aux tests</h1>
+        <p class="dek">Mon projet de fin de Master, mené en solo&nbsp;: une app pour noter ses plongées en quelques secondes, même sans réseau. Voici la version courte, avant la refonte.</p>
+        <p class="article-meta"><time datetime="2026-12">Décembre 2026</time><span>3 min de lecture</span></p>
+      </header>
+      <div class="article-body">
+<p>Chez moi, la plongée est une affaire de famille. Mon père tient des carnets faits main, plastifiés, décorés de stickers et tamponnés avec soin. Les miens finissaient trempés au fond du sac étanche.</p>
+<p>C'est de là qu'est né DiveIn, mon projet DC START&nbsp;: deux ans de travail en solo, comme UX/UI designer et chef de projet, pour mon Master&nbsp;2 Direction artistique à Digital Campus Paris. Le projet s'est terminé en septembre&nbsp;2025.</p>
+
+<h2>Le problème</h2>
+<p>En France, on compte entre 400&nbsp;000 et 500&nbsp;000 plongeurs actifs. Pourtant, très peu utilisent un outil numérique pour garder une trace de leurs plongées. Ils doivent choisir entre des applications pensées pour les experts, puissantes mais intimidantes, un carnet papier qui se mouille ou se perd, ou rien du tout.</p>
+<p>D'où ma question de départ&nbsp;: comment concevoir une application simple, utilisable hors ligne, qui transforme chaque plongée en souvenir&nbsp;?</p>
+
+<h2>Ce que m'ont dit les plongeurs</h2>
+<p>J'ai mené 15 entretiens, avec 8 débutants et 7 plongeurs confirmés, puis récolté 52 réponses à un questionnaire en ligne. Quatre enseignements ont guidé toute la conception&nbsp;:</p>
+<ul>
+<li><strong>C'est trop complexe.</strong> Les débutants se perdent, et même les confirmés refusent de passer 20 minutes à remplir une plongée.</li>
+<li><strong>Le papier est fragile.</strong> Le carnet reste aimé, mais il se mouille, s'oublie ou se perd.</li>
+<li><strong>Le hors ligne est obligatoire.</strong> Sur un bateau, le réseau ne suit pas toujours.</li>
+<li><strong>On veut partager des émotions.</strong> Les plongeurs veulent raconter leurs plongées, pas seulement aligner des chiffres.</li>
+</ul>
+<p>Pour garder ces besoins en tête, j'ai créé deux personas. Alice, 26 ans, débutante&nbsp;: «&nbsp;Si c'est plus compliqué qu'un selfie, j'abandonne.&nbsp;» Et Alain, 59 ans, confirmé&nbsp;: «&nbsp;Si je ne l'ai pas noté, ça n'a pas existé.&nbsp;» Alain, c'est mon père.</p>
+
+<figure class="ab-fig"><div class="ab-dv"><div class="dv-trio"><span class="dv-shot"><img src="img/divein/v1s/onboarding-2.jpg" alt="Onboarding : enregistrez vos aventures" width="360" height="780" loading="lazy" decoding="async"></span><span class="dv-shot"><img src="img/divein/v1s/add-dive-logs-8.jpg" alt="Créer une plongée : ressenti, note, binôme et centre de plongée" width="360" height="780" loading="lazy" decoding="async"></span><span class="dv-shot"><img src="img/divein/v1s/social.jpg" alt="Le fil de la communauté" width="360" height="780" loading="lazy" decoding="async"></span></div></div><figcaption>Trois écrans du prototype&nbsp;: l'accueil, la création d'une plongée et le fil de la communauté.</figcaption></figure>
+
+<h2>Un MVP resserré</h2>
+<p>Pour lancer vite une version utile, j'ai trié les fonctionnalités avec la méthode MoSCoW. La règle&nbsp;: une fonction n'entre dans la première version que si elle apporte une valeur immédiate. Le MVP tient donc en cinq points&nbsp;: le journal de plongée, le mode hors ligne, la carte des spots, le compte, et le <strong>DiveIn Book</strong>, ses plongées imprimées dans un vrai carnet, comme ceux de mon père. La communauté, les statistiques avancées et l'offre premium viendront plus tard.</p>
+
+<h2>Le test le plus parlant</h2>
+<p>J'ai testé le prototype haute fidélité, conçu dans Figma, avec des débutants, des plongeurs confirmés et des clubs. Le test le plus parlant a été celui de mon père, qui tient un carnet papier depuis 1997.</p>
+<blockquote>Franchement, c'est hyper clair. J'ai mis moins de 2&nbsp;minutes à remplir ma plongée… et j'ai pas eu besoin de chercher où cliquer.</blockquote>
+<p>Les tests ont validé une interface claire, même pour un profil peu à l'aise avec le numérique, des icônes qui parlent et une vraie sensation de carnet numérique. Ils ont aussi fait ressortir deux pistes pour la suite&nbsp;: une checklist avant la plongée, et l'import de ses anciennes plongées en scannant son carnet papier.</p>
+
+<h2>Et maintenant</h2>
+<p>Le projet DC START est terminé, mais pas DiveIn. Je travaille en ce moment sur une refonte complète de l'application, en repartant de ce prototype et des retours des tests. Elle arrivera bientôt dans mes projets, avec l'avant et l'après.</p>
+<p>En attendant, toute la démarche est dans le dossier complet&nbsp;: la recherche, les personas, la concurrence, les maquettes, l'identité et le business plan.</p>
+<a class="dv-download" href="docs/dossier-divein.pdf" download><span class="dv-download-ic"><svg class="dv-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 0 7 11.5H3z"/><path d="M13 3.5H9.5A1 1 0 0 0 8.5 5v8a1.5 1.5 0 0 1 1.5-1.5h3z"/></svg></span><span><b>Télécharger le dossier complet</b>PDF · 106&nbsp;pages · 21&nbsp;Mo</span><span class="dv-download-arrow" aria-hidden="true">↓</span></a>
+      </div>
+
+    </article>
+    <a class="next" href="article-ux-designer-ia">
+      <span>Article suivant</span>
+      <b>UX/UI designer à l'ère des agents IA →</b>
+    </a>
+    <section id="contact" class="contact" aria-labelledby="t-contact">
+      <p class="contact-avail"><span class="dot" aria-hidden="true"></span>Disponible pour un CDI · Île-de-France</p>
+      <h2 id="t-contact">Votre prochain Product Designer, c'est peut-être moi.</h2>
+      <p class="contact-sub">Je cherche une équipe où concevoir des produits utiles, du terrain jusqu'au code. Parlons-en.</p>
+      <div class="contact-actions">
+        <a class="btn btn-white" href="mailto:abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>M'écrire</a>
+        <button type="button" class="btn btn-ghost-white copy-mail" data-mail="abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span class="copy-label">Copier l'email</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft-c">
+    <p class="ft-c-lead">Me retrouver ailleurs</p>
+    <ul class="chips ft-chips">
+      <li><a class="chip c-sky" href="https://www.linkedin.com/in/darylavilabonnet/">LinkedIn ↗</a></li>
+      <li><a class="chip c-lilac" href="https://github.com/davision0102">GitHub ↗</a></li>
+      <li><a class="chip c-lemon" href="CV-Daryl-Avila-Bonnet-Product-Designer.pdf" download>Mon CV en PDF ↓</a></li>
+    </ul>
+    <div class="ft-b-row"><span>© 2026 Daryl Avila Bonnet</span><div class="ft-tools"><button type="button" class="ft-theme" aria-label="Passer en mode sombre"><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><span class="ft-theme-label">Mode sombre</span></button><nav class="ft-lang" aria-label="Langue / Language"><a href="article-divein" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/blog" hreflang="en" lang="en">EN</a></nav></div><a href="#top" aria-label="Conçu avec amour, retour en haut de page">Conçu avec amour ↑</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+</body>
+</html>

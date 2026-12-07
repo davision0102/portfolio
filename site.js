@@ -95,3 +95,29 @@
   root.addEventListener("mouseleave", function () { show(false); });
   window.addEventListener("blur", function () { show(false); });
 })();
+
+/* Carrousel des projets à la une : flèches précédent / suivant */
+(function () {
+  document.querySelectorAll(".car-track").forEach(function (track) {
+    var nav = track.parentElement.querySelector(".car-nav");
+    if (!nav) return;
+    var btns = nav.querySelectorAll(".car-btn");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      nav.hidden = max < 4;
+      btns[0].disabled = track.scrollLeft < 4;
+      btns[1].disabled = track.scrollLeft > max - 4;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = track.querySelector(".case-card");
+        var step = card ? card.getBoundingClientRect().width + 14 : track.clientWidth;
+        track.scrollBy({ left: step * Number(b.dataset.dir), behavior: reduce ? "auto" : "smooth" });
+      });
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+})();
