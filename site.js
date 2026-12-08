@@ -140,3 +140,21 @@
     requestAnimationFrame(function () { track.classList.add("ready"); });
   });
 })();
+
+/* DiveIn prototype video: plays only when visible, never on its own with reduced motion */
+(function () {
+  var fig = document.querySelector(".dv-video");
+  if (!fig) return;
+  var v = fig.querySelector("video"), btn = fig.querySelector(".dv-video-btn");
+  var fr = document.documentElement.lang === "fr";
+  var userPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var visible = false;
+  function label() { btn.textContent = v.paused ? (fr ? "Lecture" : "Play") : "Pause"; btn.setAttribute("aria-pressed", v.paused ? "true" : "false"); }
+  function sync() { if (visible && !userPaused) { v.play().catch(function () {}); } else { v.pause(); } }
+  v.addEventListener("play", label); v.addEventListener("pause", label);
+  btn.addEventListener("click", function () { userPaused = !v.paused; if (userPaused) { v.pause(); } else { v.play().catch(function () {}); } });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; sync(); }, { threshold: .4 }).observe(v);
+  } else { visible = true; sync(); }
+  label();
+})();

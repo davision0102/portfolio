@@ -1163,3 +1163,12 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 /* Téléphone : le même cadre titane que les écrans V2 */
 .dv-landing-phone { position: absolute; right: 0; bottom: 0; width: 25%; height: auto; filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
 .dv-landing figcaption { margin: 18px 0 0; color: #BEE6E8; text-align: left; font-size: .875rem; line-height: 1.45; }
+
+/* DiveIn: prototype video under the hero, in the prototype's own phone frame */
+.dv-video { padding: clamp(28px, 5vw, 44px) 16px clamp(20px, 3vw, 28px); }
+.dv-video-phone { --pw: min(280px, 64vw); position: relative; flex: none; width: var(--pw); aspect-ratio: 393 / 852; border-radius: 14% / 6.5%; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 calc(var(--pw) * .0107) #121618, 0 0 0 calc(var(--pw) * .0143) #3b3f40, 0 0 0 calc(var(--pw) * .025) #e6e1d8, 0 0 0 calc(var(--pw) * .0286) #cbc4b7, 0 0 0 calc(var(--pw) * .0321) #f6f3ee, 0 0 0 calc(var(--pw) * .0357) #d7d1c6, 0 30px 50px -24px rgba(0, 0, 0, .4); }
+.dv-video-phone video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dv-video figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; margin-top: 6px; }
+.dv-video-btn { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; min-height: 32px; cursor: pointer; }
+.dv-video-btn:focus-visible { outline: 2px solid #026F81; outline-offset: 2px; }
