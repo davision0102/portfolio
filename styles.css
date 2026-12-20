@@ -1177,3 +1177,9 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .dv-video figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; margin-top: 6px; }
 .dv-video-btn { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; min-height: 32px; cursor: pointer; }
 .dv-video-btn:focus-visible { outline: 2px solid #026F81; outline-offset: 2px; }
+
+/* Fabrik: demo video under the cover */
+.fab-video-frame { width: 100%; max-width: 1104px; margin: 0 auto; border: 1px solid var(--line); border-radius: clamp(12px, 2vw, 20px); overflow: hidden; background: #fff; box-shadow: var(--shadow-md); }
+.fab-video-frame video { display: block; width: 100%; height: auto; }
+.dv-video.fab-video { padding-left: 0; padding-right: 0; }
+.fab-video figcaption { max-width: none; margin-left: auto; margin-right: auto; text-align: center; }
