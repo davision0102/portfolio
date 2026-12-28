@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
+<title>Mollo, app de budget : étude de cas UX/UI · Daryl Avila Bonnet</title>
+<meta name="description" content="Étude de cas : Mollo, mon app de budget pensée, dessinée et construite avec Claude Code en quatre jours. Du premier écran à l'identité, sans jamais faire la morale.">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryl Avila Bonnet">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Mollo, app de budget : étude de cas UX/UI · Daryl Avila Bonnet">
+<meta property="og:description" content="Étude de cas : Mollo, mon app de budget pensée, dessinée et construite avec Claude Code en quatre jours. Du premier écran à l'identité, sans jamais faire la morale.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://darylavilabonnet.fr/mollo">
+<meta property="og:image" content="https://darylavilabonnet.fr/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://darylavilabonnet.fr/mollo">
+<link rel="alternate" hreflang="fr" href="https://darylavilabonnet.fr/mollo">
+<link rel="alternate" hreflang="en" href="https://darylavilabonnet.fr/en/mollo">
+<link rel="alternate" hreflang="x-default" href="https://darylavilabonnet.fr/mollo">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="styles.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+
+<script data-goatcounter="https://dabvision01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json" id="ld-page">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://darylavilabonnet.fr/"}, {"@type": "ListItem", "position": 2, "name": "Mes projets", "item": "https://darylavilabonnet.fr/projets"}, {"@type": "ListItem", "position": 3, "name": "Mollo", "item": "https://darylavilabonnet.fr/mollo"}]}, {"@type": "CreativeWork", "name": "Mollo, app de budget : étude de cas UX/UI", "description": "Étude de cas : Mollo, mon app de budget pensée, dessinée et construite avec Claude Code en quatre jours. Du premier écran à l'identité, sans jamais faire la morale.", "url": "https://darylavilabonnet.fr/mollo", "inLanguage": "fr", "author": {"@type": "Person", "name": "Daryl Avila Bonnet", "url": "https://darylavilabonnet.fr/"}, "dateCreated": "2026-12"}]}</script>
+</head>
+<body id="top" class="case-page mollo-page">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="pill-nav-wrap">
+  <nav class="pill-nav" aria-label="Principale">
+    <a class="pn-brand" href="./" aria-label="Accueil">DA</a>
+    <div class="pn-links">
+      <a href="projets"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6h12"/></svg>Mes projets</a>
+      <a href="about"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/></svg>À propos</a>
+      <a href="blog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5h-8.5z"/><path d="M6 8h4M6 10.5h4"/></svg>Blog</a>
+    </div>
+    <a class="pn-mail" href="#contact" aria-label="Me contacter"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg></a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <main id="contenu">
+    <div class="cs-hero">
+      <a class="back" href="projets">← Tous les projets</a>
+      <h1 class="hero-title divein-title"><span class="line"><span>Mollo :</span></span> <span class="line"><span>une app de budget qui ne fait pas la morale.</span></span></h1>
+      <p class="sub">Il te reste combien ce mois-ci ? Mollo répond dès l'ouverture. J'ai imaginé, dessiné et construit cette app avec Claude Code, de la première phrase à l'icône sur mon iPhone, en quatre jours.</p>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Projet personnel</dd></div>
+        <div><dt>Date</dt><dd>Décembre 2026</dd></div>
+        <div><dt>Rôle</dt><dd>Produit, UX/UI, identité de marque, développement avec Claude Code</dd></div>
+        <div><dt>Stack</dt><dd>React, Vite, GitHub, tests automatiques</dd></div>
+        <div><dt>Lien</dt><dd><a href="https://www.linkedin.com/posts/darylavilabonnet_productdesign-productbuilder-ia-activity-7541504356018315264-ly1Y" target="_blank" rel="noopener">Le post de lancement ↗</a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="dv-video mo-cover">
+      <div class="mo-stage">
+        <video src="img/mollo/demo.mp4" poster="img/mollo/demo.jpg" width="1080" height="1350" muted loop playsinline preload="metadata" aria-label="Vidéo de Mollo : ce qu'il te reste, une dépense notée, l'analyse, puis le bilan du mois"></video>
+      </div>
+      <figcaption>Mollo en vingt-trois secondes, avec de faux montants <button class="dv-video-btn" type="button" aria-pressed="false">Pause</button></figcaption>
+    </figure>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Le projet en chiffres</h2></div>
+        <div class="prose">
+          <p>J'ai présenté Mollo sur LinkedIn le 23 décembre, avec cette vidéo. En moins d'une semaine, le post a dépassé les 4 000 personnes touchées, et les chiffres continuent de monter.</p>
+          <p><strong>La vidéo dure 23 secondes, et on la regarde 20 secondes en moyenne.</strong></p>
+          <dl class="fab-stats">
+            <div><dt>Impressions</dt><dd>+ 6 700</dd></div>
+            <div><dt>Personnes touchées</dt><dd>+ 4 100</dd></div>
+            <div><dt>Vues de la vidéo</dt><dd>+ 2 700</dd></div>
+            <div><dt>Durée moyenne regardée</dt><dd>20 s</dd></div>
+            <div><dt>Réactions</dt><dd>+ 40</dd></div>
+            <div><dt>Enregistrements</dt><dd>+ 20</dd></div>
+          </dl>
+          <p class="fab-links"><a class="btn btn-primary btn-sm" href="https://www.linkedin.com/posts/darylavilabonnet_productdesign-productbuilder-ia-activity-7541504356018315264-ly1Y" target="_blank" rel="noopener">Voir le post sur LinkedIn ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Ça marchait, mais c'était un formulaire</h2></div>
+        <div class="prose">
+          <p>La première version mélangeait tout sur une page : le reste à vivre, le budget du mois et la saisie du jour. On venait chercher une réponse, on tombait sur des champs à remplir.</p>
+          <p>J'ai séparé ces trois moments. <strong>La réponse s'affiche à l'ouverture</strong>, le budget se règle une seule fois, et la saisie attend derrière le bouton « + ».</p>
+          <div class="dv-ba">
+            <figure><span class="dv-shot"><img src="img/mollo/v1.webp" alt="La première version, BUDG' : le reste à vivre, puis un formulaire sur la même page" width="640" height="1385" loading="lazy" decoding="async"></span><figcaption>20 décembre · BUDG'</figcaption></figure>
+            <figure><span class="dv-shot"><img src="img/mollo/accueil.webp" alt="L'accueil de Mollo : ce qu'il te reste, ce qui va tomber, les dernières dépenses" width="640" height="1385" loading="lazy" decoding="async"></span><figcaption>23 décembre · Mollo</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Un onglet, une question</h2></div>
+        <div class="prose">
+          <p>Un onglet doit répondre à une question qu'on se pose souvent. C'est la règle qui a décidé de ce qui entre dans le menu, et de ce qui en sort.</p>
+          <div class="dv-bench dv-nav">
+            <div><b>Accueil</b><span>Combien il me reste ?</span></div>
+            <div><b>Budget</b><span>Qu'est-ce qui revient chaque mois ?</span></div>
+            <div><b>Épargne</b><span>Combien je mets de côté ?</span></div>
+            <div><b>Analyse</b><span>Où part mon argent ?</span></div>
+          </div>
+          <p class="dv-why"><b>Pourquoi l'historique est sorti du menu</b>On l'ouvre pour vérifier une dépense, le plus souvent juste après l'avoir notée. Les dernières sont donc sur l'accueil, et « Tout voir » ouvre le reste.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Noter plus vite qu'on n'oublie</h2></div>
+        <div class="prose">
+          <p>C'est le parcours clé : si noter une dépense prend trop de temps, on arrête. Trois choix rendent la saisie presque immédiate.</p>
+          <div class="mo-flow">
+            <div class="mo-pinned">
+              <span class="dv-shot"><img src="img/mollo/ajout.webp" alt="Le panneau « Nouvelle dépense » : 12,50 € au restaurant, et ce qu'il restera sur la limite" width="640" height="1385" loading="lazy" decoding="async"></span>
+              <i style="top:29%" aria-hidden="true">1</i><i style="top:43%" aria-hidden="true">2</i><i style="top:59.5%" aria-hidden="true">3</i>
+            </div>
+            <ol class="mo-steps">
+              <li><b>Les habitudes d'abord</b><span>Une dépense qui revient se remplit d'un geste.</span></li>
+              <li><b>Le montant en grand</b><span>C'est ce qu'on a en tête en sortant du magasin.</span></li>
+              <li><b>La conséquence avant l'action</b><span>L'app dit ce qu'il restera avant de valider, pas après.</span></li>
+            </ol>
+          </div>
+          <p class="mo-after">Et pour les oublis, l'import du relevé de banque propose les catégories et repère les doublons. Rien n'est ajouté sans vérification.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Des faits, jamais de reproche</h2></div>
+        <div class="prose">
+          <p>C'est quand le mois est difficile qu'une app de budget est utile, et c'est là qu'on a le moins envie de l'ouvrir. Le bilan se lit donc comme une story : <strong>une idée par page, moins d'une minute</strong>.</p>
+          <p>Pas de score, pas de badge, pas de rouge. Une limite dépassée reste rose : c'est un repère, pas une faute.</p>
+          <div class="mo-row">
+            <span class="dv-shot"><img src="img/mollo/bilan1.webp" alt="« Tu as fini le mois avec 759,11 € »" width="640" height="1385" loading="lazy" decoding="async"></span>
+            <span class="dv-shot"><img src="img/mollo/bilan2.webp" alt="« Tu as levé le pied sur Restaurants et sorties », 51,50 € de moins qu'en novembre" width="640" height="1385" loading="lazy" decoding="async"></span>
+            <span class="dv-shot"><img src="img/mollo/bilan5.webp" alt="« Un mois bien tenu », et une idée pour janvier" width="640" height="1385" loading="lazy" decoding="async"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>La direction artistique</h2></div>
+        <div class="prose">
+          <p>Deux mots ont tout guidé : <strong>doux et perso</strong>. Le nom a changé en route, car une app Budg existait déjà sur l'App Store. « Mollo », comme dans « vas-y mollo », a donné le ton, le visage et les couleurs.</p>
+        </div>
+      </div>
+      <div class="mo-blocks">
+        <div class="mo-b mo-green">
+          <svg class="mo-face" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 14.5q7-3.4 14 0a7 7 0 0 1-14 0zM21 14.5q7-3.4 14 0a7 7 0 0 1-14 0z" fill="#fbf6ee"/><path d="M9 12h6v2.5a3 3 0 0 1-6 0zM25 12h6v2.5a3 3 0 0 1-6 0z" fill="#0e3b2e"/><path d="M13 26.5q7 6 14 0" fill="none" stroke="#ff9db5" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <h3>Le nom est dans le regard</h3>
+          <p>Les deux « o » de Mollo sont devenus deux yeux mi-clos. Le logo accueille à l'ouverture, patiente si la connexion est lente, et ne fait jamais la tête.</p>
+        </div>
+        <div class="mo-b mo-cream">
+          <div class="mo-603010" role="img" aria-label="60 % crème, 30 % vert profond, 10 % rose"><span>60</span><span>30</span><span>10</span></div>
+          <h3>Une seule couleur pour agir</h3>
+          <p>Tout ce qui se touche pour agir est vert. Le rose attire l'œil sur une information, il n'est jamais un bouton.</p>
+        </div>
+        <div class="mo-b mo-pink mo-stamp">
+          <div>
+            <h3>Un tampon plutôt qu'un feu d'artifice</h3>
+            <p>Quand l'objectif d'épargne est atteint, un tampon rose tombe sur la carte. L'animation se joue une seule fois dans le mois, puis le tampon reste en place.</p>
+          </div>
+          <span class="dv-shot"><img src="img/mollo/tampon.webp" alt="L'onglet Épargne : 150 € mis de côté, et le tampon rose « Objectif atteint »" width="640" height="1385" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Claude code, je décide</h2></div>
+        <div class="prose">
+          <p>Claude a écrit le code. Moi, j'ai décidé quoi construire, dans quel ordre, et quand c'était bon. Maquette, plan, version de test, puis vraie app : <strong>28 évolutions livrées en quatre jours</strong>, avec 97 tests automatiques.</p>
+          <div class="dv-bench">
+            <div><b>Ce que mon œil a vu</b><span>Une case à cocher mi-carrée, mi-ronde. Des dates écrites de deux façons. Une ouverture différente de la maquette validée.</span></div>
+            <div><b>Ce que ses tests ont trouvé</b><span>Un double appui qui notait la dépense deux fois. Un faux « 0 € » pendant le chargement.</span></div>
+          </div>
+          <p>Chaque retour devient une règle. Il n'existe plus qu'une case à cocher dans toute l'app, et le code refuse les autres.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Ce qui reste ouvert</h2></div>
+        <div class="prose">
+          <p>Mollo est faite pour une seule personne, et ses chiffres sont les miens. L'app et son code restent donc privés, et tous les montants de cette page sont inventés.</p>
+          <ul>
+            <li><strong>L'usage d'abord</strong> : je l'utilise pour mon propre budget avant d'ajouter quoi que ce soit.</li>
+            <li><strong>D'autres utilisateurs</strong> : pour la partager, il faudra de vrais comptes et un hébergement à elle.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="divein">
+      <span>Projet suivant</span>
+      <b>DiveIn →</b>
+    </a>
+
+    <section id="contact" class="contact" aria-labelledby="t-contact">
+      <p class="contact-avail"><span class="dot" aria-hidden="true"></span>Disponible pour un CDI · Île-de-France</p>
+      <h2 id="t-contact">Votre prochain Product Designer, c'est peut-être moi.</h2>
+      <p class="contact-sub">Je cherche une équipe où concevoir des produits utiles, du terrain jusqu'au code. Parlons-en.</p>
+      <div class="contact-actions">
+        <a class="btn btn-white" href="mailto:abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>M'écrire</a>
+        <button type="button" class="btn btn-ghost-white copy-mail" data-mail="abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span class="copy-label">Copier l'email</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft-c">
+    <p class="ft-c-lead">Me retrouver ailleurs</p>
+    <ul class="chips ft-chips">
+      <li><a class="chip c-sky" href="https://www.linkedin.com/in/darylavilabonnet/">LinkedIn ↗</a></li>
+      <li><a class="chip c-lilac" href="https://github.com/davision0102">GitHub ↗</a></li>
+      <li><a class="chip c-lemon" href="CV-Daryl-Avila-Bonnet-Product-Designer.pdf" download>Mon CV en PDF ↓</a></li>
+    </ul>
+    <div class="ft-b-row"><span>© 2026 Daryl Avila Bonnet</span><div class="ft-tools"><button type="button" class="ft-theme" aria-label="Passer en mode sombre"><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><span class="ft-theme-label">Mode sombre</span></button><nav class="ft-lang" aria-label="Langue / Language"><a href="mollo" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/mollo" hreflang="en" lang="en">EN</a></nav></div><a href="#top" aria-label="Conçu avec amour, retour en haut de page">Conçu avec amour ↑</a></div>
+  </footer>
+</div>
+<script src="site.js" defer></script>
+</body>
+</html>

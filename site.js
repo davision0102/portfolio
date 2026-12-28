@@ -96,51 +96,6 @@
   window.addEventListener("blur", function () { show(false); });
 })();
 
-/* Carrousel des projets à la une : carte du centre mise en avant, défilement à la main */
-(function () {
-  document.querySelectorAll(".car-track").forEach(function (track) {
-    var nav = track.parentElement.querySelector(".car-nav");
-    var cards = Array.prototype.slice.call(track.querySelectorAll(".case-card"));
-    if (!nav || !cards.length) return;
-    var btns = nav.querySelectorAll(".car-btn");
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var current = 0, ticking = false;
-    function offsetFor(card) {
-      return card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2;
-    }
-    function nearest() {
-      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = Infinity;
-      cards.forEach(function (c, i) {
-        var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-        if (d < dist) { dist = d; best = i; }
-      });
-      return best;
-    }
-    function update() {
-      ticking = false;
-      current = nearest();
-      cards.forEach(function (c, i) { c.classList.toggle("is-active", i === current); });
-      nav.hidden = cards.length < 2;
-      btns[0].disabled = current === 0;
-      btns[1].disabled = current === cards.length - 1;
-    }
-    function go(i, smooth) {
-      i = Math.max(0, Math.min(cards.length - 1, i));
-      track.scrollTo({ left: offsetFor(cards[i]), behavior: smooth && !reduce ? "smooth" : "auto" });
-    }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () { go(current + Number(b.dataset.dir), true); });
-    });
-    track.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    window.addEventListener("resize", function () { go(current, false); update(); });
-    go(Number(track.dataset.start) || 0, false);
-    update();
-    requestAnimationFrame(function () { track.classList.add("ready"); });
-  });
-})();
-
 /* DiveIn prototype video: plays only when visible, never on its own with reduced motion */
 (function () {
   var fig = document.querySelector(".dv-video");
@@ -157,4 +112,95 @@
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; sync(); }, { threshold: .4 }).observe(v);
   } else { visible = true; sync(); }
   label();
+})();
+
+/* Mollo video: the stage around the video takes the colour of the current scene */
+(function () {
+  var stage = document.querySelector(".mo-stage"), v = stage && stage.querySelector("video");
+  if (!v || !v.requestVideoFrameCallback) return;
+  var c = document.createElement("canvas"); c.width = c.height = 1;
+  var g = c.getContext("2d", { willReadFrequently: true });
+  function paint() {
+    g.drawImage(v, 4, 4, 8, 8, 0, 0, 1, 1);
+    var p = g.getImageData(0, 0, 1, 1).data;
+    stage.style.backgroundColor = "rgb(" + p[0] + "," + p[1] + "," + p[2] + ")";
+    v.requestVideoFrameCallback(paint);
+  }
+  v.requestVideoFrameCallback(paint);
+})();
+
+/* Projects wheel: the cards sit side by side on the rim of a large wheel. The page scroll turns it, then it settles on a project. On small screens, the same cards are swiped sideways */
+(function () {
+  var deck = document.querySelector(".deck");
+  if (!deck) return;
+  var cards = [].slice.call(deck.querySelectorAll(".case-card")), tabs = [].slice.call(deck.querySelectorAll(".deck-nav button"));
+  var n = cards.length, angle = 36 * Math.PI / 180, gap = 24, depth = 2000;
+  var pos = null, last = 0, running = false, idle, resting = true, way = 1, before = scrollY;
+  var fits = matchMedia("(min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+  function step() { return (deck.offsetHeight - deck.firstElementChild.offsetHeight) / n; }
+  function top() { return deck.getBoundingClientRect().top + scrollY - 66; }
+  function front() { return Math.round(pos || 0); }
+  var track = deck.querySelector(".deck-cards");
+  function left(c) { return c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; }
+  function mark(k) { tabs.forEach(function (t, i) { if (i === k) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); }); }
+  function goTo(i, smooth) {
+    if (!fits.matches) { track.scrollTo({ left: left(cards[i]), behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" }); return; }
+    var k = i + n <= n && Math.abs(i + n - front()) < Math.abs(i - front()) ? i + n : i;
+    scrollTo({ top: top() + k * step(), behavior: smooth ? "smooth" : "auto" });
+  }
+  function target() {
+    var raw = Math.min(n, Math.max(0, (scrollY - top()) / step()));
+    if (!resting) return raw;
+    return way > 0 ? Math.floor(raw + .7) : Math.ceil(raw - .7);
+  }
+  function draw() {
+    var radius = (cards[0].offsetWidth + gap) / (2 * Math.sin(angle / 2));
+    cards.forEach(function (c, i) {
+      var d = ((i - pos) % n + n) % n;
+      if (d > n / 2) d -= n;
+      var a = d * angle, off = Math.abs(d);
+      c.style.transform = off < .0005 ? "none" : "perspective(" + depth + "px) translate3d(" + (Math.sin(a) * radius).toFixed(2) + "px,0," + ((Math.cos(a) - 1) * radius).toFixed(2) + "px) rotateY(" + (d * 36).toFixed(3) + "deg)";
+      c.style.visibility = off > 1.6 ? "hidden" : "";
+      c.style.zIndex = off < .5 ? 2 : 1;
+      c.style.setProperty("--veil", (Math.min(1, off) * .5).toFixed(3));
+    });
+    mark(front() % n);
+  }
+  function tick(now) {
+    if (!fits.matches) { running = false; return; }
+    var to = target(), dt = Math.min(48, now - last || 16);
+    last = now;
+    if (pos === null) pos = to;
+    pos += (to - pos) * (1 - Math.exp(-dt / 150));
+    if (Math.abs(to - pos) < .0008) { pos = to; running = false; }
+    draw();
+    if (running) requestAnimationFrame(tick);
+  }
+  function ask() { if (!running) { running = true; last = 0; requestAnimationFrame(tick); } }
+  function setup() {
+    document.documentElement.classList.toggle("deck-on", fits.matches);
+    if (!fits.matches) cards.forEach(function (c) { c.removeAttribute("style"); });
+    ask();
+  }
+  cards.forEach(function (c, i) {
+    var a = c.querySelector("a");
+    a.addEventListener("click", function (e) { if (fits.matches && i !== front() % n) { e.preventDefault(); goTo(i, true); } });
+    a.addEventListener("focus", function () { if (fits.matches && i !== front() % n && a.matches(":focus-visible")) goTo(i, true); });
+  });
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { goTo(i, true); }); });
+  addEventListener("scroll", function () {
+    if (scrollY !== before) way = scrollY > before ? 1 : -1;
+    before = scrollY; resting = false;
+    clearTimeout(idle); idle = setTimeout(function () { resting = true; ask(); }, 130);
+    ask();
+  }, { passive: true });
+  track.addEventListener("scroll", function () {
+    if (fits.matches) return;
+    var best = 0;
+    cards.forEach(function (c, i) { if (Math.abs(left(c) - track.scrollLeft) < Math.abs(left(cards[best]) - track.scrollLeft)) best = i; });
+    mark(best);
+  }, { passive: true });
+  addEventListener("resize", ask);
+  fits.addEventListener("change", setup);
+  setup();
 })();

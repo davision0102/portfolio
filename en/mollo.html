@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
+<title>Mollo, a budget app: UX/UI case study · Daryl Avila Bonnet</title>
+<meta name="description" content="Case study: Mollo, the budget app I imagined, designed and built with Claude Code in four days. From the first screen to the brand, and never a lecture.">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daryl Avila Bonnet">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mollo, a budget app: UX/UI case study · Daryl Avila Bonnet">
+<meta property="og:description" content="Case study: Mollo, the budget app I imagined, designed and built with Claude Code in four days. From the first screen to the brand, and never a lecture.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://darylavilabonnet.fr/en/mollo">
+<meta property="og:image" content="https://darylavilabonnet.fr/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://darylavilabonnet.fr/en/mollo">
+<link rel="alternate" hreflang="fr" href="https://darylavilabonnet.fr/mollo">
+<link rel="alternate" hreflang="en" href="https://darylavilabonnet.fr/en/mollo">
+<link rel="alternate" hreflang="x-default" href="https://darylavilabonnet.fr/mollo">
+<link rel="preload" href="../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="../styles.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+
+<script data-goatcounter="https://dabvision01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json" id="ld-page">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://darylavilabonnet.fr/en/"}, {"@type": "ListItem", "position": 2, "name": "My projects", "item": "https://darylavilabonnet.fr/en/projets"}, {"@type": "ListItem", "position": 3, "name": "Mollo", "item": "https://darylavilabonnet.fr/en/mollo"}]}, {"@type": "CreativeWork", "name": "Mollo, a budget app: UX/UI case study", "description": "Case study: Mollo, the budget app I imagined, designed and built with Claude Code in four days. From the first screen to the brand, and never a lecture.", "url": "https://darylavilabonnet.fr/en/mollo", "inLanguage": "en", "author": {"@type": "Person", "name": "Daryl Avila Bonnet", "url": "https://darylavilabonnet.fr/"}, "dateCreated": "2026-12"}]}</script>
+</head>
+<body id="top" class="case-page mollo-page">
+<a class="skip" href="#contenu">Skip to content</a>
+
+<header class="pill-nav-wrap">
+  <nav class="pill-nav" aria-label="Main">
+    <a class="pn-brand" href="./" aria-label="Home">DA</a>
+    <div class="pn-links">
+      <a href="projets"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6h12"/></svg>My projects</a>
+      <a href="about"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.4 2.4-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/></svg>About</a>
+      <a href="blog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5h-8.5z"/><path d="M6 8h4M6 10.5h4"/></svg>Blog</a>
+    </div>
+    <a class="pn-mail" href="#contact" aria-label="Contact me"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg></a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <main id="contenu">
+    <div class="cs-hero">
+      <a class="back" href="projets">← All projects</a>
+      <h1 class="hero-title divein-title"><span class="line"><span>Mollo:</span></span> <span class="line"><span>a budget app that never lectures you.</span></span></h1>
+      <p class="sub">How much do you have left this month? Mollo answers as soon as it opens. I imagined, designed and built this app with Claude Code, from the first sentence to the icon on my iPhone, in four days.</p>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Personal project</dd></div>
+        <div><dt>Date</dt><dd>December 2026</dd></div>
+        <div><dt>Role</dt><dd>Product, UX/UI, brand identity, development with Claude Code</dd></div>
+        <div><dt>Stack</dt><dd>React, Vite, GitHub, automated tests</dd></div>
+        <div><dt>Link</dt><dd><a href="https://www.linkedin.com/posts/darylavilabonnet_productdesign-productbuilder-ia-activity-7541504356018315264-ly1Y" target="_blank" rel="noopener">The launch post (in French) ↗</a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="dv-video mo-cover">
+      <div class="mo-stage">
+        <video src="../img/mollo/demo.mp4" poster="../img/mollo/demo.jpg" width="1080" height="1350" muted loop playsinline preload="metadata" aria-label="Mollo video: what you have left, logging an expense, the analysis, then the monthly recap"></video>
+      </div>
+      <figcaption>Mollo in twenty-three seconds, with made-up amounts <button class="dv-video-btn" type="button" aria-pressed="false">Pause</button></figcaption>
+    </figure>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>The project in numbers</h2></div>
+        <div class="prose">
+          <p>I introduced Mollo on LinkedIn on 23 December, with this video. In less than a week, the post passed 4,000 people reached, and the numbers keep climbing.</p>
+          <p><strong>The video lasts 23 seconds, and people watch 20 seconds of it on average.</strong></p>
+          <dl class="fab-stats">
+            <div><dt>Impressions</dt><dd>6,700+</dd></div>
+            <div><dt>People reached</dt><dd>4,100+</dd></div>
+            <div><dt>Video views</dt><dd>2,700+</dd></div>
+            <div><dt>Average watch time</dt><dd>20 s</dd></div>
+            <div><dt>Reactions</dt><dd>40+</dd></div>
+            <div><dt>Saves</dt><dd>20+</dd></div>
+          </dl>
+          <p class="fab-links"><a class="btn btn-primary btn-sm" href="https://www.linkedin.com/posts/darylavilabonnet_productdesign-productbuilder-ia-activity-7541504356018315264-ly1Y" target="_blank" rel="noopener">See the post on LinkedIn (in French) ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>It worked, but it was a form</h2></div>
+        <div class="prose">
+          <p>The first version put everything on one page: the money left, the monthly budget and the day's entries. You came for an answer and found fields to fill in.</p>
+          <p>I split those three moments. <strong>The answer shows as soon as the app opens</strong>, the budget is set only once, and logging waits behind the “+” button.</p>
+          <div class="dv-ba">
+            <figure><span class="dv-shot"><img src="../img/mollo/v1.webp" alt="The first version, BUDG&#x27;: the money left, then a form on the same page" width="640" height="1385" loading="lazy" decoding="async"></span><figcaption>20 December · BUDG'</figcaption></figure>
+            <figure><span class="dv-shot"><img src="../img/mollo/accueil.webp" alt="Mollo&#x27;s home screen: what you have left, what is coming up, the latest expenses" width="640" height="1385" loading="lazy" decoding="async"></span><figcaption>23 December · Mollo</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>One tab, one question</h2></div>
+        <div class="prose">
+          <p>A tab should answer a question people ask often. That rule decided what goes into the menu, and what comes out.</p>
+          <div class="dv-bench dv-nav">
+            <div><b>Home</b><span>How much do I have left?</span></div>
+            <div><b>Budget</b><span>What comes back every month?</span></div>
+            <div><b>Savings</b><span>How much am I putting aside?</span></div>
+            <div><b>Analysis</b><span>Where does my money go?</span></div>
+          </div>
+          <p class="dv-why"><b>Why history left the menu</b>You open it to check an expense, usually right after logging it. So the latest ones sit on the home screen, and “See all” opens the rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Logging faster than you forget</h2></div>
+        <div class="prose">
+          <p>This is the key flow: if logging an expense takes too long, people stop. Three choices make it almost instant.</p>
+          <div class="mo-flow">
+            <div class="mo-pinned">
+              <span class="dv-shot"><img src="../img/mollo/ajout.webp" alt="The “New expense” panel: €12.50 at a restaurant, and what will be left of the limit" width="640" height="1385" loading="lazy" decoding="async"></span>
+              <i style="top:29%" aria-hidden="true">1</i><i style="top:43%" aria-hidden="true">2</i><i style="top:59.5%" aria-hidden="true">3</i>
+            </div>
+            <ol class="mo-steps">
+              <li><b>Habits first</b><span>A recurring expense fills in with one tap.</span></li>
+              <li><b>The amount, big</b><span>It is what you have in mind when you leave the shop.</span></li>
+              <li><b>The consequence before the action</b><span>The app tells you what will be left before you confirm, not after.</span></li>
+            </ol>
+          </div>
+          <p class="mo-after">And for the ones you forget, importing a bank statement suggests categories and spots duplicates. Nothing is added without a check.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Facts, never blame</h2></div>
+        <div class="prose">
+          <p>A budget app is most useful when the month is hard, and that is when you least want to open it. So the recap reads like a story: <strong>one idea per page, under a minute</strong>.</p>
+          <p>No score, no badge, no red. A limit you go over stays pink: it is a marker, not a mistake.</p>
+          <div class="mo-row">
+            <span class="dv-shot"><img src="../img/mollo/bilan1.webp" alt="In French: “You ended the month with €759.11”" width="640" height="1385" loading="lazy" decoding="async"></span>
+            <span class="dv-shot"><img src="../img/mollo/bilan2.webp" alt="In French: “You eased off on Restaurants and going out”, €51.50 less than in November" width="640" height="1385" loading="lazy" decoding="async"></span>
+            <span class="dv-shot"><img src="../img/mollo/bilan5.webp" alt="In French: “A month well managed”, and one idea for January" width="640" height="1385" loading="lazy" decoding="async"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>The art direction</h2></div>
+        <div class="prose">
+          <p>Two words guided everything: <strong>soft and personal</strong>. The name changed along the way, because an app called Budg was already on the App Store. “Mollo” comes from “vas-y mollo”, French for “take it easy”. It set the tone, the face and the colours.</p>
+        </div>
+      </div>
+      <div class="mo-blocks">
+        <div class="mo-b mo-green">
+          <svg class="mo-face" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 14.5q7-3.4 14 0a7 7 0 0 1-14 0zM21 14.5q7-3.4 14 0a7 7 0 0 1-14 0z" fill="#fbf6ee"/><path d="M9 12h6v2.5a3 3 0 0 1-6 0zM25 12h6v2.5a3 3 0 0 1-6 0z" fill="#0e3b2e"/><path d="M13 26.5q7 6 14 0" fill="none" stroke="#ff9db5" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <h3>The name is in the eyes</h3>
+          <p>The two o's in Mollo became two half-closed eyes. The logo greets you on opening, waits when the connection is slow, and never sulks.</p>
+        </div>
+        <div class="mo-b mo-cream">
+          <div class="mo-603010" role="img" aria-label="60% cream, 30% deep green, 10% pink"><span>60</span><span>30</span><span>10</span></div>
+          <h3>Only one colour for action</h3>
+          <p>Everything you tap to act is green. Pink draws the eye to information, it is never a button.</p>
+        </div>
+        <div class="mo-b mo-pink mo-stamp">
+          <div>
+            <h3>A stamp rather than fireworks</h3>
+            <p>When the savings goal is reached, a pink stamp lands on the card. The animation plays only once a month, then the stamp stays in place.</p>
+          </div>
+          <span class="dv-shot"><img src="../img/mollo/tampon.webp" alt="The Savings tab, in French: €150 put aside, and the pink “Goal reached” stamp" width="640" height="1385" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>Claude codes, I decide</h2></div>
+        <div class="prose">
+          <p>Claude wrote the code. I decided what to build, in what order, and when it was good enough. Mockup, plan, test version, then the live app: <strong>28 changes shipped in four days</strong>, with 97 automated tests.</p>
+          <div class="dv-bench">
+            <div><b>What my eye caught</b><span>A checkbox that was half square, half round. Dates written in two ways. An opening that did not match the approved mockup.</span></div>
+            <div><b>What its tests found</b><span>A double tap that logged the expense twice. A false “€0” while loading.</span></div>
+          </div>
+          <p>Every piece of feedback becomes a rule. There is now only one checkbox in the whole app, and the code rejects any other.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <div class="cs-grid">
+        <div><h2>What is still open</h2></div>
+        <div class="prose">
+          <p>Mollo is made for one person, and its numbers are mine. So the app and its code stay private, and every amount on this page is made up.</p>
+          <ul>
+            <li><strong>Use comes first</strong>: I am using it for my own budget before adding anything else.</li>
+            <li><strong>Other users</strong>: to share it, it will need real accounts and its own hosting.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="divein">
+      <span>Next project</span>
+      <b>DiveIn →</b>
+    </a>
+
+    <section id="contact" class="contact" aria-labelledby="t-contact">
+      <p class="contact-avail"><span class="dot" aria-hidden="true"></span>Open to a permanent role · Paris area</p>
+      <h2 id="t-contact">Your next Product Designer might just be me.</h2>
+      <p class="contact-sub">I'm looking for a team where I can design useful products, from the field all the way to code. Let's talk.</p>
+      <div class="contact-actions">
+        <a class="btn btn-white" href="mailto:abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>Email me</a>
+        <button type="button" class="btn btn-ghost-white copy-mail" data-mail="abonnetda@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5"/></svg><span class="copy-label">Copy email</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft-c">
+    <p class="ft-c-lead">Find me elsewhere</p>
+    <ul class="chips ft-chips">
+      <li><a class="chip c-sky" href="https://www.linkedin.com/in/darylavilabonnet/">LinkedIn ↗</a></li>
+      <li><a class="chip c-lilac" href="https://github.com/davision0102">GitHub ↗</a></li>
+      <li><a class="chip c-lemon" href="../CV-Daryl-Avila-Bonnet-Product-Designer.pdf" download>My CV (PDF, in French) ↓</a></li>
+    </ul>
+    <div class="ft-b-row"><span>© 2026 Daryl Avila Bonnet</span><div class="ft-tools"><button type="button" class="ft-theme" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><span class="ft-theme-label">Dark mode</span></button><nav class="ft-lang" aria-label="Langue / Language"><a href="../mollo" hreflang="fr" lang="fr">FR</a><a href="mollo" hreflang="en" lang="en" aria-current="page">EN</a></nav></div><a href="#top" aria-label="Made with love, back to top">Made with love ↑</a></div>
+  </footer>
+</div>
+<script src="../site.js" defer></script>
+</body>
+</html>
