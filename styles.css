@@ -1196,7 +1196,7 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .mollo-page .prose .dv-ba { align-items: start; }
 .case-page.mollo-page .prose .dv-why, :root[data-theme] .case-page.mollo-page .prose .dv-why { background: var(--c-sage); color: var(--c-sage-ink); }
 .case-page.mollo-page .prose .dv-why b, :root[data-theme] .case-page.mollo-page .prose .dv-why b { color: inherit; }
-.mollo-page .prose .mo-after, .mollo-page .prose .fab-stats + .fab-links { margin-top: 28px; }
+.mollo-page .prose .mo-after, .case-page .prose .fab-stats + .fab-links { margin-top: 28px; }
 .mo-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 28px); margin: 24px 0 0; padding: clamp(20px, 4vw, 40px) clamp(18px, 4vw, 40px); border-radius: 28px; }
 .mo-row .dv-shot { border-radius: clamp(12px, 2.4vw, 22px); }
 .mo-flow { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 36px; align-items: center; margin: 24px 0 0; padding: 40px 36px 40px 64px; border-radius: 28px; }
@@ -1270,8 +1270,7 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .deck-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; list-style: none; margin: 24px 0 0; padding: 0; }
 .deck-page .ft-c { border-top: 0; }
 .deck-page { overflow-x: clip; }
-.deck-on .deck { height: calc(100svh - 66px + 220vh); padding: 0; }
-.deck-on .deck-stage { --h: clamp(380px, calc(100svh - 426px), 520px); position: sticky; top: 66px; height: calc(100svh - 66px); }
+.deck-on .deck-stage { --h: clamp(380px, calc(100svh - 426px), 520px); }
 .deck-on .deck-cards { position: relative; display: block; height: var(--h); margin: 0; padding: 0; overflow: visible; }
 .deck-on .deck-cards::before, .deck-on .deck-cards::after { display: none; }
 .deck-on .case-card { position: absolute; top: 0; left: 0; width: 100%; height: var(--h); will-change: transform; transition: none; box-shadow: var(--shadow-sm); }
@@ -1311,3 +1310,16 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 }
 .mollo-page .fab-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 700px) { .mollo-page .fab-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Petit mot des fêtes, sur l'accueil */
+.toast { position: fixed; left: 0; right: 0; top: 84px; z-index: 29; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-md); font-size: .9375rem; line-height: 1.35; opacity: 0; transform: translateY(-16px); transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); }
+.toast.on { opacity: 1; transform: none; }
+.toast img { width: 36px; height: 36px; border-radius: 50%; }
+.toast p { margin: 0; }
+.toast button { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: pointer; }
+.toast button:hover { background: var(--paper-2); color: var(--ink); }
+.toast svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+@media (max-width: 620px), (max-height: 800px) { .toast { top: 73px; padding: 5px 6px 5px 8px; gap: 10px; } .toast img, .toast button { width: 32px; height: 32px; } }
+@media (min-width: 861px) { .toast { left: auto; right: 24px; } }
+@media (min-width: 1025px) { .toast { top: 84px; padding: 10px 10px 10px 12px; gap: 12px; } .toast img, .toast button { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .toast { transform: none; transition: opacity 260ms ease; } }

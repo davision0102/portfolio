@@ -129,29 +129,24 @@
   v.requestVideoFrameCallback(paint);
 })();
 
-/* Projects wheel: the cards sit side by side on the rim of a large wheel. The page scroll turns it, then it settles on a project. On small screens, the same cards are swiped sideways */
+/* Projects wheel: the cards sit side by side on the rim of a large wheel. A sideways gesture turns it (one swipe, one project), the page scroll stays free. On small screens, the same cards are swiped sideways */
 (function () {
   var deck = document.querySelector(".deck");
   if (!deck) return;
   var cards = [].slice.call(deck.querySelectorAll(".case-card")), tabs = [].slice.call(deck.querySelectorAll(".deck-nav button"));
   var n = cards.length, angle = 36 * Math.PI / 180, gap = 24, depth = 2000;
-  var pos = null, last = 0, running = false, idle, resting = true, way = 1, before = scrollY;
+  var pos = 0, aim = 0, last = 0, running = false, idle, from = null, push = 0;
   var fits = matchMedia("(min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
-  function step() { return (deck.offsetHeight - deck.firstElementChild.offsetHeight) / n; }
-  function top() { return deck.getBoundingClientRect().top + scrollY - 66; }
-  function front() { return Math.round(pos || 0); }
+  function front() { return ((Math.round(aim) % n) + n) % n; }
   var track = deck.querySelector(".deck-cards");
   function left(c) { return c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; }
   function mark(k) { tabs.forEach(function (t, i) { if (i === k) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); }); }
   function goTo(i, smooth) {
     if (!fits.matches) { track.scrollTo({ left: left(cards[i]), behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" }); return; }
-    var k = i + n <= n && Math.abs(i + n - front()) < Math.abs(i - front()) ? i + n : i;
-    scrollTo({ top: top() + k * step(), behavior: smooth ? "smooth" : "auto" });
-  }
-  function target() {
-    var raw = Math.min(n, Math.max(0, (scrollY - top()) / step()));
-    if (!resting) return raw;
-    return way > 0 ? Math.floor(raw + .7) : Math.ceil(raw - .7);
+    clearTimeout(idle); from = null;
+    var d = ((i - front()) % n + n) % n;
+    aim = Math.round(aim) + (d > n / 2 ? d - n : d);
+    ask();
   }
   function draw() {
     var radius = (cards[0].offsetWidth + gap) / (2 * Math.sin(angle / 2));
@@ -164,13 +159,12 @@
       c.style.zIndex = off < .5 ? 2 : 1;
       c.style.setProperty("--veil", (Math.min(1, off) * .5).toFixed(3));
     });
-    mark(front() % n);
+    mark(front());
   }
   function tick(now) {
     if (!fits.matches) { running = false; return; }
-    var to = target(), dt = Math.min(48, now - last || 16);
+    var to = aim, dt = Math.min(48, now - last || 16);
     last = now;
-    if (pos === null) pos = to;
     pos += (to - pos) * (1 - Math.exp(-dt / 150));
     if (Math.abs(to - pos) < .0008) { pos = to; running = false; }
     draw();
@@ -184,16 +178,29 @@
   }
   cards.forEach(function (c, i) {
     var a = c.querySelector("a");
-    a.addEventListener("click", function (e) { if (fits.matches && i !== front() % n) { e.preventDefault(); goTo(i, true); } });
-    a.addEventListener("focus", function () { if (fits.matches && i !== front() % n && a.matches(":focus-visible")) goTo(i, true); });
+    a.addEventListener("click", function (e) { if (fits.matches && i !== front()) { e.preventDefault(); goTo(i, true); } });
+    a.addEventListener("focus", function () { if (fits.matches && i !== front() && a.matches(":focus-visible")) goTo(i, true); });
   });
   tabs.forEach(function (t, i) { t.addEventListener("click", function () { goTo(i, true); }); });
-  addEventListener("scroll", function () {
-    if (scrollY !== before) way = scrollY > before ? 1 : -1;
-    before = scrollY; resting = false;
-    clearTimeout(idle); idle = setTimeout(function () { resting = true; ask(); }, 130);
+  deck.addEventListener("wheel", function (e) {
+    if (!fits.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    var force = Math.abs(e.deltaX);
+    if (from !== null && Math.abs(aim - from) === 1 && force > 20 && force > push * 1.6) from = aim; // second swipe before the first one has faded
+    if (from === null) from = Math.round(aim);
+    push = force;
+    aim = Math.max(from - 1, Math.min(from + 1, aim + e.deltaX / 360));
     ask();
-  }, { passive: true });
+    clearTimeout(idle); idle = setTimeout(function () {
+      var d = aim - from;
+      aim = from + (Math.abs(d) > .2 ? Math.sign(d) : 0);
+      from = null; ask();
+    }, 110);
+  }, { passive: false });
+  deck.addEventListener("keydown", function (e) {
+    if (!fits.matches || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    e.preventDefault(); aim = Math.round(aim) + (e.key === "ArrowRight" ? 1 : -1); ask();
+  });
   track.addEventListener("scroll", function () {
     if (fits.matches) return;
     var best = 0;
@@ -203,4 +210,34 @@
   addEventListener("resize", ask);
   fits.addEventListener("change", setup);
   setup();
+})();
+
+// Petit mot des fêtes sur l'accueil : une fois par visite (ou en rechargeant la page). Il attend que le visiteur bouge avant de compter ses 3 secondes, et disparaît du site après le 4 janvier 2027.
+(function () {
+  if (!document.body.classList.contains("home") || document.body.classList.contains("deck-page") || new Date() >= new Date(2027, 0, 5)) return;
+  var nav = performance.getEntriesByType("navigation")[0], reload = nav && nav.type === "reload";
+  try { if (!reload && sessionStorage.getItem("fetes")) return; } catch (e) {}
+  var en = document.documentElement.lang === "en", box = document.createElement("div"), timer;
+  box.className = "toast";
+  box.setAttribute("role", "status");
+  document.body.appendChild(box);
+  function close() {
+    clearTimeout(timer);
+    try { sessionStorage.setItem("fetes", "1"); } catch (e) {}
+    box.classList.remove("on");
+    setTimeout(function () { box.remove(); }, 300);
+  }
+  function wait() { clearTimeout(timer); timer = setTimeout(close, 3000); }
+  function hold() { clearTimeout(timer); }
+  setTimeout(function () {
+    box.innerHTML = '<img src="' + document.querySelector(".avatar").src + '" alt="" width="36" height="36"><p>' + (en ? "Wishing you happy holidays." : "Je vous souhaite de belles fêtes.") + '</p><button type="button" aria-label="' + (en ? "Close" : "Fermer") + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>';
+    box.querySelector("button").addEventListener("click", close);
+    box.addEventListener("mouseenter", hold); box.addEventListener("mouseleave", wait);
+    box.addEventListener("focusin", hold); box.addEventListener("focusout", wait);
+    box.offsetWidth;
+    box.classList.add("on");
+    var signs = ["pointermove", "pointerdown", "scroll", "keydown"];
+    function here() { signs.forEach(function (n) { removeEventListener(n, here); }); if (!box.matches(":hover")) wait(); }
+    signs.forEach(function (n) { addEventListener(n, here, { passive: true }); });
+  }, 1200);
 })();
