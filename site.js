@@ -15,7 +15,7 @@
     stage.classList.add("fan-armed");
   }
 
-  // Le titre de l'accueil, une fois par visite (ou en rechargeant) : la deuxième ligne se tape en entier, puis le curseur trace le cadre de « Figma ». Le texte et les pastilles n'arrivent qu'une fois le titre fini.
+  // Le titre de l'accueil, une fois par visite (ou en rechargeant) : la deuxième ligne se tape en entier, puis le curseur trace le cadre de « Figma ». « Bonjour », le texte, les pastilles et la vidéo n'arrivent qu'une fois le titre fini.
   (function () {
     var sel = document.querySelector(".home .hero-title .sel"), mark = document.querySelector(".home .hero-title mark");
     if (!sel || !mark || !sel.animate || !document.fonts) return;
@@ -73,9 +73,14 @@
       sel.querySelectorAll("i").forEach(function (i) { i.animate(keep, show); });
 
       // 3. le reste de la page
-      document.querySelectorAll(".hero-sub, .hero .chips .chip").forEach(function (el, i) {
-        el.animate([{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }], { delay: done + (i ? 80 + i * 35 : 0), duration: 420, easing: out, fill: "backwards" });
-      });
+      var hero = mark.closest(".hero"), come = function (el, wait) {
+        if (el) el.animate([{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }], { delay: done + wait, duration: 420, easing: out, fill: "backwards" });
+      };
+      come(hero.querySelector(".hello"), 0);
+      come(hero.querySelector(".hero-sub"), 260);
+      var beside = matchMedia("(min-width: 1240px)").matches; // la carte vient après les pastilles à droite du titre, avant elles sinon
+      hero.querySelectorAll(".chips .chip").forEach(function (el, i) { come(el, (beside ? 400 : 560) + i * 35); });
+      come(hero.querySelector(".film-open"), beside ? 760 : 400);
       setTimeout(function () { line.innerHTML = before; root.classList.remove("intro-on", "intro-cur"); }, done + 50);
     }
   })();
@@ -304,5 +309,37 @@
     var signs = ["pointermove", "pointerdown", "scroll", "keydown"];
     function here() { signs.forEach(function (n) { removeEventListener(n, here); }); if (!box.matches(":hover")) wait(); }
     signs.forEach(function (n) { addEventListener(n, here, { passive: true }); });
-  }, document.documentElement.matches(".intro, .intro-on") ? 3000 : 1200); // après l'animation du titre
+  }, document.documentElement.matches(".intro, .intro-on") ? 3600 : 1200); // après l'animation du titre
+})();
+
+// La vidéo « Mon histoire » : elle se charge au clic, et se ferme avec la croix, Échap ou un clic à côté.
+(function () {
+  var film = document.querySelector(".film"), open = document.querySelector(".film-open");
+  if (!film || !open || !film.showModal) return;
+  var v = film.querySelector("video"), outside = false;
+  // sur un téléphone tenu droit, la version verticale
+  var phone = matchMedia("(max-width: 600px) and (orientation: portrait)"), wide = { src: v.getAttribute("src"), poster: v.getAttribute("poster") }, tall = v.dataset.tall;
+  function pick() {
+    var up = !!tall && phone.matches;
+    if (up === film.classList.contains("film-tall")) return;
+    film.classList.toggle("film-tall", up);
+    v.poster = up ? tall + ".jpg" : wide.poster; v.src = up ? tall + ".mp4" : wide.src;
+  }
+  open.addEventListener("click", function () {
+    pick(); film.showModal(); v.focus({ preventScroll: true });
+    if (v.ended) v.currentTime = 0;
+    v.play().catch(function () {});
+    tease();
+  });
+  film.querySelector(".film-close").addEventListener("click", function () { film.close(); });
+  // le clic doit commencer et finir à côté : glisser depuis la barre de lecture ne ferme pas
+  film.addEventListener("pointerdown", function (e) { outside = e.target === film; });
+  film.addEventListener("click", function (e) { if (outside && e.target === film) film.close(); });
+  film.addEventListener("close", function () { v.pause(); tease(); });
+
+  // l'extrait muet de la carte : seulement quand on la voit, jamais si les animations sont désactivées
+  var bit = open.querySelector("video"), seen = false, shown = !document.documentElement.matches(".intro, .intro-on"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function tease() { if (seen && shown && !film.open && !calm.matches) bit.play().catch(function () {}); else bit.pause(); }
+  if (!shown) setTimeout(function () { shown = true; tease(); }, 2900); // en même temps que la carte
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; tease(); }, { threshold: .3 }).observe(open);
 })();
