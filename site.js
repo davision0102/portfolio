@@ -15,6 +15,71 @@
     stage.classList.add("fan-armed");
   }
 
+  // Le titre de l'accueil, une fois par visite (ou en rechargeant) : la deuxième ligne se tape en entier, puis le curseur trace le cadre de « Figma ». Le texte et les pastilles n'arrivent qu'une fois le titre fini.
+  (function () {
+    var sel = document.querySelector(".home .hero-title .sel"), mark = document.querySelector(".home .hero-title mark");
+    if (!sel || !mark || !sel.animate || !document.fonts) return;
+    var nav = performance.getEntriesByType("navigation")[0];
+    try { if (sessionStorage.getItem("intro") && !(nav && nav.type === "reload")) return; sessionStorage.setItem("intro", "1"); } catch (e) {}
+    root.classList.add("intro");
+    var wait = new Promise(function (ok) { setTimeout(ok, 500); });
+    Promise.race([document.fonts.ready, wait]).then(play);
+
+    function play() {
+      var drag = "cubic-bezier(0.77, 0, 0.175, 1)", out = "cubic-bezier(0.23, 1, 0.32, 1)";
+      var cur = sel.querySelector(".mp-cursor"), svg = cur.querySelector("svg"), em = parseFloat(getComputedStyle(sel).fontSize), w = svg.getBoundingClientRect().width / 24;
+      // positions de la pointe du curseur, mesurées depuis sa place finale
+      var tx = cur.offsetLeft + 4 * w, ty = cur.offsetTop + 2.5 * w;
+      var at = function (x, y) { return "translate(" + (x - tx).toFixed(1) + "px," + (y - ty).toFixed(1) + "px)"; };
+      var x0 = -.1 * em, y0 = .1 * em, x1 = sel.offsetWidth + .1 * em, y1 = sel.offsetHeight - .04 * em;
+
+      // 1. toute la deuxième ligne se tape
+      var line = mark.parentNode, before = line.innerHTML, letters = [];
+      [].slice.call(line.childNodes).forEach(function (node) {
+        var box = node === mark ? mark : document.createDocumentFragment(), text = node.textContent;
+        if (node === mark) mark.textContent = "";
+        text.split("").forEach(function (c) { var l = document.createElement("span"); l.textContent = c; letters.push(l); box.appendChild(l); });
+        if (node !== mark) node.replaceWith(box);
+      });
+      root.classList.add("intro-on"); root.classList.remove("intro");
+      var caret = document.createElement("span"), base = line.getBoundingClientRect(); caret.className = "caret"; caret.setAttribute("aria-hidden", "true");
+      caret.style.top = (letters[0].getBoundingClientRect().top - base.top + .2 * em).toFixed(1) + "px";
+      var stops = [0].concat(letters.map(function (l) { return l.getBoundingClientRect().right - base.left; }));
+      line.appendChild(caret);
+      var beat = [46, 38, 52, 40, 56, 42, 36, 50], t1 = 480, t = t1, times = [0];
+      letters.forEach(function (l, i) {
+        t += i ? beat[i % beat.length] : 0; times.push(t);
+        l.animate([{ opacity: 0 }, { opacity: 0 }], { delay: t, duration: 1, fill: "backwards" });
+      });
+      var fin = t + 350;
+      caret.animate(times.map(function (k, i) { return { offset: k / fin, transform: "translateX(" + stops[i].toFixed(1) + "px)", easing: "step-end" }; }).concat({ offset: 1, transform: "translateX(" + stops[stops.length - 1].toFixed(1) + "px)" }), { duration: fin, fill: "both" });
+      caret.animate([{ opacity: 0, easing: "step-end" }, { opacity: 1, offset: (t1 - 250) / fin, easing: "step-end" }, { opacity: 0, offset: 1 }], { duration: fin, fill: "both" });
+      mark.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { pseudoElement: "::before", delay: t + 60, duration: 340, easing: out, fill: "backwards" });
+
+      // 2. le curseur trace le cadre de « Figma »
+      var t0 = t + 80, T = 820, done = t0 + T;
+      setTimeout(function () { root.classList.add("intro-cur"); }, t0); // la ligne laisse dépasser le curseur, une fois montée
+      cur.animate([
+        { offset: 0, opacity: 0, transform: at(x0 - 36, y0 + 44), easing: out },
+        { offset: .2, opacity: 1, transform: at(x0, y0) },
+        { offset: .25, opacity: 1, transform: at(x0, y0), easing: drag },
+        { offset: .68, opacity: 1, transform: at(x1, y1) },
+        { offset: .73, opacity: 1, transform: at(x1, y1), easing: drag },
+        { offset: 1, opacity: 1, transform: "none" }
+      ], { delay: t0, duration: T, fill: "backwards" });
+      sel.animate([{ "--p": 0 }, { "--p": 1 }], { delay: t0 + .25 * T, duration: .43 * T, easing: drag, fill: "backwards" });
+      var show = { delay: t0 + .25 * T, duration: 500, fill: "backwards" }, keep = [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1 }];
+      sel.animate(keep, Object.assign({ pseudoElement: "::before" }, show));
+      sel.querySelectorAll("i").forEach(function (i) { i.animate(keep, show); });
+
+      // 3. le reste de la page
+      document.querySelectorAll(".hero-sub, .hero .chips .chip").forEach(function (el, i) {
+        el.animate([{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }], { delay: done + (i ? 80 + i * 35 : 0), duration: 420, easing: out, fill: "backwards" });
+      });
+      setTimeout(function () { line.innerHTML = before; root.classList.remove("intro-on", "intro-cur"); }, done + 50);
+    }
+  })();
+
   var go = function () { root.classList.add("ready"); };
   requestAnimationFrame(function () { requestAnimationFrame(go); });
   setTimeout(go, 120); // filet de sécurité si l'onglet est en arrière-plan
@@ -239,5 +304,5 @@
     var signs = ["pointermove", "pointerdown", "scroll", "keydown"];
     function here() { signs.forEach(function (n) { removeEventListener(n, here); }); if (!box.matches(":hover")) wait(); }
     signs.forEach(function (n) { addEventListener(n, here, { passive: true }); });
-  }, 1200);
+  }, document.documentElement.matches(".intro, .intro-on") ? 3000 : 1200); // après l'animation du titre
 })();

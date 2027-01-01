@@ -1050,12 +1050,14 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 /* ===== Accueil : « Figma » sélectionné comme un calque, avec curseurs multijoueurs ===== */
 .home .hero-title .line:first-child { overflow-x: visible; overflow-y: clip; }
 .sel { position: relative; display: inline-block; --h: clamp(7px, .11em, 11px); }
-.sel::before { content: ""; position: absolute; inset: .1em -.1em .04em; border: 2px solid var(--accent); pointer-events: none; }
+/* --p : taille du cadre, de 0 (un point en haut à gauche) à 1 (tout le mot) */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 1; }
+.sel::before { content: ""; position: absolute; left: -.1em; top: .1em; right: calc(-.1em + (1 - var(--p, 1)) * (100% + .2em)); bottom: calc(.04em + (1 - var(--p, 1)) * (100% - .14em)); border: 2px solid var(--accent); pointer-events: none; }
 .sel i { position: absolute; width: var(--h); height: var(--h); box-sizing: border-box; background: var(--paper); border: 2px solid var(--accent); }
 .sel i:nth-of-type(1) { left: calc(-.1em - var(--h) / 2); top: calc(.1em - var(--h) / 2); }
-.sel i:nth-of-type(2) { right: calc(-.1em - var(--h) / 2); top: calc(.1em - var(--h) / 2); }
-.sel i:nth-of-type(3) { left: calc(-.1em - var(--h) / 2); bottom: calc(.04em - var(--h) / 2); }
-.sel i:nth-of-type(4) { right: calc(-.1em - var(--h) / 2); bottom: calc(.04em - var(--h) / 2); }
+.sel i:nth-of-type(2) { right: calc(-.1em - var(--h) / 2 + (1 - var(--p, 1)) * (100% + .2em)); top: calc(.1em - var(--h) / 2); }
+.sel i:nth-of-type(3) { left: calc(-.1em - var(--h) / 2); bottom: calc(.04em - var(--h) / 2 + (1 - var(--p, 1)) * (100% - .14em)); }
+.sel i:nth-of-type(4) { right: calc(-.1em - var(--h) / 2 + (1 - var(--p, 1)) * (100% + .2em)); bottom: calc(.04em - var(--h) / 2 + (1 - var(--p, 1)) * (100% - .14em)); }
 .mp-cursor { position: absolute; left: 100%; top: 2%; margin-left: 1.8em; font: 600 clamp(11px, .17em, 15px)/1 var(--body); letter-spacing: 0; text-align: left; }
 .mp-cursor svg, .you-cursor svg { display: block; width: 1.8em; height: 1.8em; }
 .mp-cursor path, .you-cursor path { stroke-width: 1.6; stroke-linejoin: round; }
@@ -1068,6 +1070,12 @@ img.avatar { display: block; width: 40px; height: 40px; object-fit: cover; backg
 .js.ready .sel::before, .js.ready .sel i { opacity: 1; transition: opacity 240ms ease 700ms; }
 .js.ready .mp-cursor { opacity: 1; transform: none; transition: opacity 240ms ease 850ms, transform 600ms var(--ease-out) 850ms; }
 @media (prefers-reduced-motion: reduce) { .js .sel::before, .js .sel i, .js .mp-cursor { opacity: 1; transform: none; transition: none !important; } }
+/* Arrivée sur l'accueil : le cadre se trace, la deuxième ligne se tape (site.js) */
+.intro-on .hero-title .line:nth-child(2) > span { transform: none !important; transition: none !important; }
+.intro .sel::before, .intro .sel i, .intro .mp-cursor, .intro .hero-title .line:nth-child(2), .intro .hero-sub, .intro .hero .chip { opacity: 0 !important; transition: none !important; }
+.intro-cur .hero-title .line:first-child { overflow: visible; }
+.intro-cur .hero-title .line:first-child > span { z-index: 1; }
+.caret { position: absolute; left: 0; top: .2em; width: .07em; height: .78em; background: var(--accent); border-radius: 1px; }
 @media (max-width: 480px) { .mp-cursor b { display: none; } .mp-cursor { margin-left: .7em; } }
 
 /* Le curseur du visiteur : remplace la flèche de la souris sur tout le site (ordinateur seulement) */
