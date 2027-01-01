@@ -332,6 +332,25 @@
     tease();
   });
   film.querySelector(".film-close").addEventListener("click", function () { film.close(); });
+  // au doigt : nos boutons, et toucher la vidéo la met en pause ou la relance
+  var bar = film.querySelector(".film-bar");
+  if (bar && matchMedia("(pointer: coarse)").matches) {
+    var stop = bar.querySelector(".film-pause"), time = bar.querySelector(".film-time"), full = bar.querySelector(".film-full");
+    var flip = function () { if (v.paused) v.play().catch(function () {}); else v.pause(); };
+    var state = function () { stop.classList.toggle("stopped", v.paused); stop.setAttribute("aria-label", v.paused ? "Lire la vidéo" : "Mettre en pause"); };
+    var at = function () { if (!v.duration) return; time.value = v.currentTime / v.duration * 100; time.style.setProperty("--at", time.value + "%"); };
+    v.controls = false; bar.hidden = false; state();
+    v.addEventListener("click", function () { if (!document.fullscreenElement) flip(); });
+    stop.addEventListener("click", flip);
+    ["play", "pause", "ended"].forEach(function (n) { v.addEventListener(n, state); });
+    v.addEventListener("timeupdate", at);
+    time.addEventListener("input", function () { if (v.duration) v.currentTime = time.value / 100 * v.duration; time.style.setProperty("--at", time.value + "%"); });
+    full.addEventListener("click", function () {
+      if (v.requestFullscreen) v.requestFullscreen().catch(function () {});
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    });
+    document.addEventListener("fullscreenchange", function () { v.controls = document.fullscreenElement === v; });
+  }
   // le clic doit commencer et finir à côté : glisser depuis la barre de lecture ne ferme pas
   film.addEventListener("pointerdown", function (e) { outside = e.target === film; });
   film.addEventListener("click", function (e) { if (outside && e.target === film) film.close(); });
